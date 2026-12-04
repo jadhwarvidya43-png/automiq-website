@@ -1,0 +1,64 @@
+# AUTOMIQ — Complete Technical Studio Profile
+
+URL: https://automiq.shop/
+Contact: automiqaiageny@gmail.com
+Service Areas: United States, United Kingdom, India
+
+## Overview
+
+AUTOMIQ is an independent engineering and automation studio focused on replacing manual operational follow-up and disconnected software tools. Every engagement runs on a fixed-scope written specification, ships weekly testable builds into a private Git repository owned by the client from day one, and concludes with full source code, documentation, credentials, and runbooks.
+
+## Four Core Engineering Disciplines
+
+### 1. n8n Automation Systems (Turnaround: 1–3 weeks)
+URL: https://automiq.shop/n8n-automation/
+Rebuilds manual lead follow-up, invoice chasing, CRM syncing, and team alerting as monitored workflows without per-task SaaS markups.
+- Deliverables: Versioned `workflow.json` exports, self-hosted Docker Compose stack or n8n Cloud deployment, idempotent webhooks with signature checks, dead-letter queue (DLQ) and failure alerts (Slack / WhatsApp / email), and a full restart runbook.
+- Stack: n8n, Docker, PostgreSQL, Redis, REST / Webhooks, WhatsApp API.
+
+### 2. Desktop Applications (Turnaround: 3–6 weeks)
+URL: https://automiq.shop/desktop-apps/
+Internal tools and commercial software for billing counters, workshops, clinics, labs, and field offices that must continue working reliably offline.
+- Deliverables: Signed Windows installers (`.exe` / `.msi`) and macOS `.dmg`, local SQLite database with backup/restore utilities, background system-tray sync daemons, hardware hooks (printers, scanners, USB devices, file watchers), and signed auto-update channels.
+- Stack: Tauri, Electron, Rust / TypeScript, SQLite, Code signing.
+
+### 3. Android & iOS Mobile Apps (Turnaround: 4–8 weeks)
+URL: https://automiq.shop/mobile-apps/
+Cross-platform customer portals, booking tools, and field-staff applications engineered for low-signal environments.
+- Deliverables: Release `.aab` (Android) and `.ipa` (iOS) builds from a single codebase, offline-first data layer with conflict-safe cloud sync, push notifications, biometric/OTP authentication, UPI/card payment integration (Razorpay / Stripe), and Play Store / App Store submission handling in the client's developer accounts.
+- Stack: React Native, Flutter, FastAPI, Firebase, Razorpay / Stripe.
+
+### 4. Websites & Web Applications (Turnaround: 2–5 weeks)
+URL: https://automiq.shop/web-development/
+High-speed marketing sites, internal operations dashboards, and CRM-connected client portals written as maintainable code rather than page-builder templates.
+- Deliverables: SSL-secured deployed marketing site or Next.js portal, role-based admin/client portal, technical SEO implementation (metadata, canonical URLs, XML sitemap, JSON-LD structured data), analytics and form-to-CRM wiring, and Lighthouse handover report.
+- Stack: React / Next.js, TypeScript, FastAPI / Node, PostgreSQL, Vercel / VPS.
+
+## Reference Blueprints
+
+- **BP-01 (n8n): WhatsApp Speed-to-Lead for Ad Enquiries** — Ad lead webhook -> Dedupe check -> Lead scoring -> WhatsApp reply drafted -> Broker alert + next action -> CRM write-back.
+- **BP-02 (n8n): Invoice & Payment Reminder Pipeline** — Invoice created -> Ledger sync -> Due-date watcher -> Reminder ladder (email + WhatsApp) -> Payment webhook -> Reconcile + close.
+- **BP-03 (Desktop): Offline Billing Counter with Daily Sync** — Tauri app + SQLite -> Local invoice queue -> Tray sync daemon -> Nightly cloud push -> Conflict report.
+- **BP-04 (Mobile): Field Staff App with Offline Visit Reports** — React Native app -> On-device queue -> Photo + GPS capture -> Background sync -> Manager dashboard.
+- **BP-05 (Web): Client Portal over an Existing CRM** — Next.js portal -> Read-only CRM API layer -> Role-based access -> Document vault -> Invoice + payment view.
+- **BP-06 (Web): Marketing Site with Form-to-CRM Wiring** — Next.js static site -> Validated form -> Spam + dedupe filter -> CRM create-lead -> Instant owner alert.
+
+## Pricing & Commercial Terms
+
+1. **Automation / Site Sprint:** From $1,800 USD per sprint (≈ ₹1,50,000 INR) — 1 build target (n8n workflow set or marketing website), typically 2–3 weeks, 50% start / 50% delivery, 14 days post-launch defect fixes included.
+2. **App & Platform Build:** From $4,500 USD per project (≈ ₹3,75,000 INR) — 1 full desktop, mobile, or web application, typically 4–8 weeks, milestone payments tied to weekly staged builds, 30 days post-launch fixes included.
+3. **Ongoing Retainer:** $900 USD per month (≈ ₹75,000 INR) — reserved monthly engineering hours, new automations/features, failure monitoring, monthly savings report, cancel with 30 days' notice.
+4. **Multi-Platform Bundles:** Combining multiple build targets (e.g., web portal + mobile app or desktop tool + n8n workflows) includes a single integrated timeline and a combined discount on the second target.
+
+## Key Differentiators vs. Alternatives
+
+- **Repo Ownership:** Private Git repository created in the client's account on day one — no vendor lock-in or withheld source code.
+- **Weekly Staged Builds:** Every week delivers a working staging URL, installer, or TestFlight/APK build tested against the written scope.
+- **Self-Hosted vs. SaaS Costs:** Self-hosted n8n removes Zapier/Make per-task scaling fees; custom client portals eliminate recurring per-seat SaaS charges.
+
+## Frequently Asked Questions
+
+- **Who owns the code and the accounts?** The client owns the Git repository, hosting, domain, and Play Store / App Store developer accounts from day one.
+- **Can n8n connect to existing tools?** Yes, via native n8n integrations or custom REST APIs and signed webhooks.
+- **Can AUTOMIQ work alongside an internal IT team or developer?** Yes — because all work happens inside the client's repository with runbooks, internal developers can inspect, co-build, or take over anytime.
+- **What happens after launch if something breaks?** Every build includes a 14-day or 30-day post-launch defect window, and n8n workflows ship with dead-letter queues and failure alerts.

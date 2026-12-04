@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" fill="#FAF9F6"/>
+  <rect x="4" y="4" width="56" height="56" fill="#FFFFFF" stroke="#141413" stroke-width="3.5"/>
+  <text x="22" y="42" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="28" font-weight="700" fill="#141413">A</text>
+  <line x1="36" y1="45" x2="46" y2="19" stroke="#0F4C81" stroke-width="4.5" stroke-linecap="square"/>
+</svg>

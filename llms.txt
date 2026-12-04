@@ -1,0 +1,26 @@
+# AUTOMIQ — Engineering & Automation Studio
+
+> Independent engineering studio building n8n workflow automation systems, offline-first desktop applications, Android and iOS mobile apps, and custom websites/web platforms on fixed-scope sprints with 100% repository ownership from day one.
+
+- **Website:** https://automiq.shop/
+- **Contact Email:** automiqaiageny@gmail.com
+- **Regions Served:** United States, United Kingdom, India (USD international pricing; fixed INR pricing for Indian clients)
+- **Core Model:** Fixed scope, fixed price, weekly staged builds, full source code in a private Git repository owned by the client from day one.
+
+## Services & Architecture Pages
+
+- [Studio Overview & Pricing](https://automiq.shop/): Full capabilities, reference blueprints (BP-01 to BP-06), USD/INR pricing tiers, process, FAQs, and project intake brief generator.
+- [n8n Automation Systems](https://automiq.shop/n8n-automation/): Custom workflow automation (1–3 weeks turnaround), versioned JSON exports, self-hosted Docker or n8n Cloud, idempotent webhooks, dead-letter queues, Slack/WhatsApp/email failure alerts, and restart runbooks.
+- [Desktop Applications](https://automiq.shop/desktop-apps/): Offline-first Windows (.exe/.msi) and macOS (.dmg) desktop tools using Tauri or Electron, local SQLite storage, tray daemons, printer/scanner/USB hardware hooks, and signed auto-updates (3–6 weeks).
+- [Android & iOS Mobile Apps](https://automiq.shop/mobile-apps/): Single-codebase React Native and Flutter customer/staff apps (.aab / .ipa) with conflict-safe offline sync, biometric auth, UPI/card payments (Razorpay/Stripe), and full Play Store + App Store publishing (4–8 weeks).
+- [Websites & Web Applications](https://automiq.shop/web-development/): Custom React/Next.js sites, client portals, and FastAPI/Node dashboards engineered with technical SEO (meta, sitemap, JSON-LD), form-to-CRM wiring, and Lighthouse performance reporting (2–5 weeks).
+
+## Pricing Summary
+
+- **Automation / Site Sprint:** Starting at $1,800 USD per sprint (≈ ₹1,50,000 INR for Indian clients) — typical sprint 2–3 weeks, 14 days post-launch defect fixes included.
+- **App & Platform Build:** Starting at $4,500 USD per project (≈ ₹3,75,000 INR) — typical build 4–8 weeks, milestone payments tied to staged builds, 30 days post-launch fixes included.
+- **Ongoing Retainer:** $900 USD per month (≈ ₹75,000 INR) — reserved monthly build hours, monitoring, failure response, cancel with 30 days' notice.
+
+## Full Specification
+
+- [Full Technical Studio Profile](https://automiq.shop/llms-full.txt): Detailed blueprint flows, deliverables, technology stacks, comparison against no-code subscriptions, and FAQs.
