@@ -302,7 +302,7 @@
   .spec dd{margin:2px 0 0;font-size:13.5px;font-weight:600}
 
   /* ---------- Sections ---------- */
-  section.block{padding:72px 0}
+  section.block{padding:72px 0;scroll-margin-top:72px}
   section.recess{background:var(--recess);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:12px}
   .sec-num{font-family:var(--mono);font-size:13px;color:var(--cobalt);font-weight:600}
@@ -1107,6 +1107,10 @@ if (initScope && SITE.disciplines.some(d => d.id === initScope)) {
 }
 renderPricing();
 refreshIcons();
+if (window.location.hash) {
+  const hashTarget = document.querySelector(window.location.hash);
+  if (hashTarget) requestAnimationFrame(() => hashTarget.scrollIntoView({ behavior: "auto" }));
+}
 window.addEventListener("DOMContentLoaded", refreshIcons);
 </script>
 </body>
