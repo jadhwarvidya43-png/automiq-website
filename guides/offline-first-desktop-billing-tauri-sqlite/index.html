@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#0F4C81" />
+<title>Offline Desktop Billing Apps with Tauri &amp; SQLite — AUTOMIQ</title>
+<meta name="description" content="Architecture guide to building offline-first POS and operational desktop apps with Tauri, SQLite WAL mode, append-only sync queues, and thermal printers." />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<link rel="canonical" href="https://automiq.shop/guides/offline-first-desktop-billing-tauri-sqlite/" />
+<link rel="alternate" type="text/plain" title="LLM Context" href="https://automiq.shop/llms.txt" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon-48x48.png" sizes="48x48" type="image/png" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="AUTOMIQ" />
+<meta property="og:title" content="Offline Desktop Billing Apps with Tauri &amp; SQLite — AUTOMIQ" />
+<meta property="og:description" content="Architecture guide to building offline-first POS and operational desktop apps with Tauri, SQLite WAL mode, append-only sync queues, and thermal printers." />
+<meta property="og:url" content="https://automiq.shop/guides/offline-first-desktop-billing-tauri-sqlite/" />
+<meta property="og:image" content="https://automiq.shop/assets/offline-sqlite-sync.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Offline Desktop Billing Apps with Tauri &amp; SQLite — AUTOMIQ" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Offline Desktop Billing Apps with Tauri &amp; SQLite — AUTOMIQ" />
+<meta name="twitter:description" content="Architecture guide to building offline-first POS and operational desktop apps with Tauri, SQLite WAL mode, append-only sync queues, and thermal printers." />
+<meta name="twitter:image" content="https://automiq.shop/assets/offline-sqlite-sync.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://automiq.shop/guides/offline-first-desktop-billing-tauri-sqlite/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://automiq.shop/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Engineering Guides",
+          "item": "https://automiq.shop/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Offline Desktop Billing (Tauri + SQLite)",
+          "item": "https://automiq.shop/guides/offline-first-desktop-billing-tauri-sqlite/"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://automiq.shop/guides/offline-first-desktop-billing-tauri-sqlite/#article",
+      "headline": "Building Offline-First Desktop & Billing Software with Tauri and SQLite",
+      "description": "Architecture guide to building offline-first POS and operational desktop apps with Tauri, SQLite WAL mode, append-only sync queues, and thermal printers.",
+      "url": "https://automiq.shop/guides/offline-first-desktop-billing-tauri-sqlite/",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "author": {
+        "@type": "Person",
+        "name": "Shreyash",
+        "url": "https://automiq.shop/about/"
+      },
+      "publisher": {
+        "@id": "https://automiq.shop/#organization"
+      },
+      "image": "https://automiq.shop/assets/offline-sqlite-sync.png",
+      "mainEntityOfPage": {
+        "@id": "https://automiq.shop/guides/offline-first-desktop-billing-tauri-sqlite/#webpage"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://automiq.shop/guides/offline-first-desktop-billing-tauri-sqlite/#webpage",
+      "url": "https://automiq.shop/guides/offline-first-desktop-billing-tauri-sqlite/",
+      "name": "Offline Desktop Billing Apps with Tauri & SQLite — AUTOMIQ",
+      "description": "Architecture guide to building offline-first POS and operational desktop apps with Tauri, SQLite WAL mode, append-only sync queues, and thermal printers.",
+      "isPartOf": {
+        "@id": "https://automiq.shop/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://automiq.shop/guides/offline-first-desktop-billing-tauri-sqlite/#breadcrumb"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://automiq.shop/guides/offline-first-desktop-billing-tauri-sqlite/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does browser LocalStorage or IndexedDB struggle for heavy retail POS software?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Browser tabs operate inside strict storage eviction policies, cannot communicate smoothly with raw ESC/POS thermal receipt printers or COM serial weigh scales without clunky local bridge extensions, and often freeze or misbehave after unexpected Chrome updates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why enable SQLite WAL mode for desktop apps?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Write-Ahead Logging (PRAGMA journal_mode=WAL) lets the UI read active catalog queries concurrently while background sync workers flush batched transactions without throwing database locked errors."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How big is a Tauri installer compared to Electron?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because Tauri reuses the operating system's native webview (WebView2 on Windows, WebKit on macOS) instead of shipping Chromium inside every package, signed installers typically land between 8 MB and 20 MB rather than 100+ MB."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script defer src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "where": {
+        "href_matches": [
+          "/",
+          "/n8n-automation/",
+          "/desktop-apps/",
+          "/mobile-apps/",
+          "/web-development/",
+          "/n8n-vs-zapier-make/",
+          "/guides/",
+          "/guides/whatsapp-speed-to-lead-n8n/",
+          "/guides/offline-first-desktop-billing-tauri-sqlite/",
+          "/about/"
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --paper:#FAF9F6; --card:#FFFFFF; --line:#E5E2DC; --recess:#F2EFE9;
+  --ink:#141413; --ink-2:#4A4844; --ink-3:#7A766E;
+  --cobalt:#0F4C81; --cobalt-dark:#0B3A63; --cobalt-tint:#EAF1F7;
+  --ok:#1F7A3D;
+  --serif:"Newsreader",Georgia,serif;
+  --sans:"Plus Jakarta Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--cobalt)}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono)}
+.lucide{width:17px;height:17px;stroke-width:1.75;flex:none}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(250,249,246,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:22px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand-mark{width:30px;height:30px;border:1.5px solid var(--ink);display:grid;place-items:center;font-family:var(--mono);font-weight:600;font-size:13px;background:var(--card)}
+.brand-name{font-weight:800;letter-spacing:.02em;font-size:16px}
+.brand-sub{font-family:var(--mono);font-size:10px;color:var(--ink-3);letter-spacing:.08em;text-transform:uppercase;display:block;line-height:1;margin-top:1px}
+nav.links{display:flex;gap:4px;margin-left:auto}
+nav.links a{color:var(--ink-2);text-decoration:none;font-size:14px;font-weight:600;padding:8px 10px;min-height:36px;display:inline-flex;align-items:center}
+nav.links a[aria-current="page"],nav.links a:hover{color:var(--cobalt)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-family:var(--sans);font-weight:700;font-size:14px;padding:10px 18px;cursor:pointer;text-decoration:none;min-height:44px;justify-content:center}
+.btn:hover{background:var(--cobalt);border-color:var(--cobalt)}
+.btn.cobalt{background:var(--cobalt);border-color:var(--cobalt)}
+.btn.cobalt:hover{background:var(--cobalt-dark)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--cobalt-tint);color:var(--cobalt);border-color:var(--cobalt)}
+@media(max-width:860px){nav.links{display:none}}
+.hero{padding:48px 0 52px;border-bottom:1px solid var(--line)}
+.crumb{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-bottom:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.crumb a{color:var(--ink-2);text-decoration:none}
+.crumb a:hover{color:var(--cobalt)}
+.hero-tag{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--cobalt);display:flex;align-items:center;gap:10px;margin:0 0 16px}
+.hero-tag::before{content:"";width:24px;height:1px;background:var(--cobalt)}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4.2vw,50px);line-height:1.1;margin:0 0 18px}
+h1 em{font-style:italic;color:var(--cobalt)}
+.lede{font-size:17.5px;color:var(--ink-2);max-width:68ch;margin:0 0 24px}
+.meta-byline{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin:0 0 20px;display:flex;gap:14px;flex-wrap:wrap}
+.answer-box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--cobalt);padding:20px 22px;margin:22px 0 26px}
+.answer-box .k{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--cobalt);font-weight:600;margin-bottom:6px;display:block}
+.answer-box p{margin:0;font-size:15px;color:var(--ink-2)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--card);margin-bottom:26px}
+.fact{padding:16px 18px}
+.fact + .fact{border-left:1px solid var(--line)}
+.fact dt{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3)}
+.fact dd{margin:4px 0 0;font-weight:700;font-size:15px}
+@media(max-width:720px){.facts{grid-template-columns:1fr}.fact + .fact{border-left:none;border-top:1px solid var(--line)}}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+section.block{padding:56px 0}
+section.recess{background:var(--recess);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(26px,3vw,34px);margin:0 0 12px}
+h3{font-family:var(--serif);font-size:21px;font-weight:600;margin:0 0 10px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:860px){.grid-2,.grid-3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);padding:24px}
+.card h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);margin:16px 0 8px}
+.card ul{list-style:none;margin:0;padding:0}
+.card ul li{padding:4px 0 4px 18px;position:relative;font-size:14.5px;color:var(--ink-2)}
+.card ul li::before{content:"—";position:absolute;left:0;color:var(--cobalt)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-family:var(--mono);font-size:11.5px;border:1px solid var(--line);background:var(--paper);padding:4px 9px;color:var(--ink-2)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.flow .node{font-family:var(--mono);font-size:11.5px;border:1px solid var(--line);background:var(--paper);padding:5px 8px}
+.flow .arr{color:var(--cobalt);font-family:var(--mono);font-size:12px}
+.bp-id{font-family:var(--mono);font-size:11px;color:var(--cobalt);background:var(--cobalt-tint);padding:3px 8px;display:inline-block;margin-bottom:10px}
+.fig{background:var(--card);border:1px solid var(--line);padding:16px;margin:24px 0 0}
+.fig img{width:100%;height:auto;display:block}
+.fig figcaption{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin-top:10px}
+.tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);padding:18px 22px;margin-top:20px}
+table.spec-tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:600px}
+table.spec-tbl th,table.spec-tbl td{text-align:left;padding:12px 14px;border-top:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+table.spec-tbl thead th{border-top:none;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+table.spec-tbl tbody th{color:var(--ink);font-weight:700}
+table.spec-tbl th.hi,table.spec-tbl td.hi{background:var(--cobalt-tint);color:var(--ink)}
+table.spec-tbl thead th.hi{color:var(--cobalt)}
+.prose{max-width:74ch}
+.prose p{color:var(--ink-2);margin:0 0 16px;font-size:16px}
+.prose h2{margin-top:34px}
+.prose h3{margin-top:24px}
+.prose ul,.prose ol{color:var(--ink-2);padding-left:20px;margin:0 0 18px}
+.prose li{margin:6px 0}
+pre.codebox{background:#141413;color:#EDEAE2;padding:18px 20px;overflow:auto;font-family:var(--mono);font-size:12.8px;line-height:1.55;margin:16px 0 22px}
+.calc-box{background:var(--card);border:1px solid var(--line);padding:24px;margin-top:22px}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+@media(max-width:640px){.calc-grid{grid-template-columns:1fr}}
+.calc-box label{display:block;font-weight:700;font-size:13.5px;margin-bottom:6px}
+.calc-box input,.calc-box select{width:100%;border:1px solid var(--line);background:var(--paper);padding:10px 12px;font-family:var(--mono);font-size:14px}
+.calc-out{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:700px){.calc-out{grid-template-columns:1fr}}
+.calc-stat{background:var(--paper);border:1px solid var(--line);padding:14px}
+.calc-stat.best{background:var(--cobalt-tint);border-color:var(--cobalt)}
+.calc-stat span.k{display:block;font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--ink-3)}
+.calc-stat strong{display:block;font-family:var(--mono);font-size:22px;margin-top:4px;color:var(--ink)}
+.calc-stat small{display:block;font-size:12.5px;color:var(--ink-2);margin-top:4px}
+details.faq{background:var(--card);border:1px solid var(--line);margin-bottom:10px}
+details.faq summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:700;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq[open] summary .lucide{transform:rotate(45deg)}
+details.faq .faq-body{padding:0 18px 18px;font-size:14.5px;color:var(--ink-2)}
+details.faq .faq-body p{margin:0}
+.rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.rel-grid{grid-template-columns:1fr}}
+.rel{background:var(--card);border:1px solid var(--line);padding:18px;text-decoration:none;color:var(--ink);display:block}
+.rel:hover{border-color:var(--cobalt)}
+.rel strong{display:block;font-family:var(--serif);font-size:18px;margin-bottom:4px;color:var(--cobalt)}
+.rel span{font-size:13.5px;color:var(--ink-2)}
+footer{border-top:1px solid var(--line);padding:32px 0 40px}
+.foot-in{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
+footer p{margin:0;font-size:13.5px;color:var(--ink-3);max-width:52ch}
+footer .f-links{display:flex;gap:16px;flex-wrap:wrap}
+footer .f-links a{color:var(--ink-2);text-decoration:none;font-size:13.5px;font-weight:600}
+footer .f-links a:hover{color:var(--cobalt)}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="AUTOMIQ home">
+      <span class="brand-mark">A/</span>
+      <span><span class="brand-name">AUTOMIQ</span><span class="brand-sub">Engineering &amp; Automation Studio</span></span>
+    </a>
+    <nav class="links" aria-label="Primary"><a href="/n8n-automation/">n8n</a><a href="/desktop-apps/">Desktop</a><a href="/mobile-apps/">Mobile</a><a href="/web-development/">Web</a><a href="/guides/" aria-current="page">Guides</a><a href="/about/">About</a></nav>
+    <a class="btn" href="/#intake-desktop">Start a project <i data-lucide="arrow-right"></i></a>
+  </div>
+</header>
+<main>
+
+  <div class="hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span><span>Offline Desktop Billing</span></nav>
+      <p class="hero-tag">Systems Architecture · BP-03 Reference Guide</p>
+      <h1>Offline-first desktop &amp; billing software: <em>Tauri + SQLite sync done cleanly.</em></h1>
+      <p class="lede">Cloud POS apps fail the moment a retail counter's broadband flickers. Learn the SQLite Write-Ahead Log configuration, append-only sync queue schema, and native hardware pattern we ship in commercial Windows &amp; macOS tools.</p>
+      <p class="meta-byline"><span>Author: <a href="/about/">Shreyash (AUTOMIQ)</a></span><span>Published Dec 6, 2026</span><span>Estimated engineering read: 7 min</span></p>
+
+      <div class="answer-box">
+        <span class="k">Architectural summary</span>
+        <p>Reliable offline desktop software keeps <strong>all primary reads and writes local in embedded SQLite (WAL mode)</strong> so checkout never blocks on network latency. Every committed invoice appends an immutable mutation row with a client UUID into an <code>outbox_events</code> table, which a background system-tray worker pushes idempotently to PostgreSQL whenever connectivity returns.</p>
+      </div>
+
+      <figure class="fig">
+        <img src="/assets/offline-sqlite-sync.png" width="960" height="440" fetchpriority="high" alt="Diagram of offline-first desktop application architecture using Tauri, SQLite WAL storage, direct printer/scanner hardware hooks, background tray sync daemon, and head-office PostgreSQL API." />
+        <figcaption>Reference BP-03 architecture keeping point-of-sale checkouts instant offline while maintaining cloud synchronization.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap prose">
+      <h2>Local-First vs. Optimistic Browser Caching</h2>
+      <p>Attempting to make an ordinary cloud web dashboard work offline via service workers breaks down quickly at busy counters, warehouses, and diagnostic labs:</p>
+      <ul>
+        <li><strong>No direct hardware queues:</strong> Web apps force operators to click OS print dialogs for every customer invoice, killing cashier throughput compared to native silent ESC/POS receipt spooling.</li>
+        <li><strong>Browser cache volatility:</strong> Clearing site data or running low-disk profiles wipes un-synced IndexedDB queues silently.</li>
+        <li><strong>Latency under load:</strong> Querying 50,000 inventory SKUs via remote REST APIs over unstable 4G/broadband adds frustrating delays on every barcode scan.</li>
+      </ul>
+
+      <h2>Step 1: Harden Embedded SQLite with WAL &amp; Foreign Keys</h2>
+      <p>Initialize SQLite once per terminal with durability settings balanced for busy retail PCs where power blinks occur:</p>
+      <pre class="codebox">PRAGMA journal_mode = WAL;
+PRAGMA synchronous = NORMAL;
+PRAGMA busy_timeout = 5000;
+PRAGMA foreign_keys = ON;</pre>
+      <p>Write-Ahead Logging allows barcode searches and cashier billing reads to execute simultaneously while background sync threads mark synced ledger batches — eliminating annoying <code>SQLITE_BUSY</code> crashes.</p>
+
+      <h2>Step 2: Model Transactions via an Idempotent Outbox Queue</h2>
+      <p>Never sync mutable state blindly via timestamps alone, because local PC clocks drift frequently. Instead, treat every finalized invoice, payment void, or stock check inside SQLite as an immutable event inside the same ACID database transaction:</p>
+      <pre class="codebox">CREATE TABLE invoices (
+  id TEXT PRIMARY KEY,           -- UUIDv7 generated on terminal
+  branch_id TEXT NOT NULL,
+  local_seq INTEGER NOT NULL,
+  total_paise INTEGER NOT NULL,  -- store exact integer minor units, never floats
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE sync_outbox (
+  event_id TEXT PRIMARY KEY,
+  entity_type TEXT NOT NULL,
+  payload_json TEXT NOT NULL,
+  synced_at TEXT,
+  attempts INTEGER DEFAULT 0
+);</pre>
+      <p>Store currency totals strictly in integer minor units (cents or paise) so offline rounding never mismatches central GST or VAT tax totals on reconciliation.</p>
+
+      <h2>Step 3: Tray Daemon Batching &amp; Conflict Handling</h2>
+      <p>A lightweight background worker polls unsynced <code>sync_outbox</code> rows every 30–60 seconds (or immediately upon network restoration), sends them in ordered batches of 50 to your cloud API, and relies on <code>INSERT ... ON CONFLICT (event_id) DO NOTHING</code> in PostgreSQL so retried network packets never create duplicate invoices.</p>
+      <p>For shared finite inventory across branches, compute stock on hand as an event sum rather than mutating a single row blindly; if two offline stores oversell the final unit simultaneously, flag a clear reconciliation entry for operations rather than refusing an already printed customer receipt. Similarly, reject DNS captive portals or ISP Wi-Fi login intercepts by validating both TLS certificates and an explicit JSON health schema signature (<code>{"service":"automiq-sync","version":1}</code>) before draining any pending <code>sync_outbox</code> batch, preventing corrupt HTML portal redirects from marking packets failed prematurely.</p>
+
+      <h2>Step 4: Direct Thermal Printing (ESC/POS) &amp; Serial Scale Drivers</h2>
+      <p>Billing lanes lose precious seconds every time an operator waits for a Chrome print modal or clicks through OS dialog sheets. Inside Tauri's Rust core (or an isolated Electron helper process), cashier confirmation dispatches raw ESC/POS byte frames straight to USB, Ethernet LAN, or paired Bluetooth receipt printers at zero UI interaction latency.</p>
+      <p>For pharmacies, grocery counters, and diagnostic labs reading live serial weights or barcode scanners, run USB HID keyboard-wedge capture inside an explicit focus-safe buffer or open serial COM ports cleanly using OS permissions rather than fragile browser Serial API prompts. When a printer runs out of paper mid-shift, catch OS spool errors inside SQLite so reprinting receipt copies remains one click away.</p>
+
+      <h2>Step 5: Forward-Only Schema Migrations &amp; Automated Local Backups</h2>
+      <p>Field computers routinely run unattended for months before experiencing sudden SSD wear or accidental OS reinstalls. Protect operator history explicitly with two lightweight safeguards:</p>
+      <ul>
+        <li><strong>Embedded startup migrations:</strong> Version database changes cleanly with sequential numbered SQL files checked inside a local <code>_migrations</code> table on boot, wrapping DDL alterations safely before opening the cashier screen so software updates never corrupt live checkout tables.</li>
+        <li><strong>Automated daily snapshot rotation:</strong> Call SQLite's online <code>VACUUM INTO 'backup-YYYY-MM-DD.db'</code> backup command during quiet shift rollovers, encrypt snapshots using a per-branch key, and upload mirrored copies to cloud storage when Wi-Fi permits.</li>
+        <li><strong>Shift close cash-drawer reconciliation:</strong> Lock daily terminal closeouts with a non-editable Z-report snapshot summarizing cash, UPI, card, voided items, and unsynced outbox count before operators lock the store.</li>
+      </ul>
+
+      <h2>Step 6: Code Signing, Notarization &amp; Silent Auto-Updates</h2>
+      <p>Shipping unsigned <code>.exe</code> or <code>.dmg</code> installers triggers scary SmartScreen or Gatekeeper warnings on store machines. Every AUTOMIQ desktop delivery pairs Authenticode / Apple notarization certificates with an encrypted Tauri ed25519 updater manifest so multi-branch bug fixes roll out cleanly before opening hours.</p>
+      <p>Updates download quietly in the background without interrupting an active billing queue, verify cryptographic signatures before staging binaries, and prompt cashiers politely between shift changes so version drift across 10 or 50 retail outlets becomes a thing of the past.</p>
+
+      <h2>Step 7: Down-Syncing Price Books &amp; Head-Office Permissions</h2>
+      <p>While invoices flow upstream from counter terminals via <code>sync_outbox</code>, master catalog updates, GST/VAT tax rule adjustments, and seasonal discount campaigns flow cleanly downstream on a monotonic cursor (<code>updated_since_seq</code>). Storing local catalog lookups inside an indexed SQLite FTS5 virtual table lets staff match product SKUs, generic salt compositions, or HSN codes across 60,000 items in single-digit milliseconds even on modest 4 GB RAM counter laptops.</p>
+      <p>Role-based access permissions (cashier vs. branch manager vs. auditor) evaluate strictly against locally cached signed permission claims, ensuring manager PIN overrides for voiding invoices or applying custom rebates continue working offline while still recording immutable audit log rows for head-office review.</p>
+
+      <h2>Step 8: Controlling WAL File Growth &amp; Device Permissions</h2>
+      <p>Busy retail counters processing thousands of line items a day can watch uncheckpointed SQLite <code>-wal</code> files grow steadily if background readers hold open long-running read snapshots. Configure application queries to remain short-lived and schedule a lightweight passive checkpoint (<code>PRAGMA wal_checkpoint(TRUNCATE);</code>) right after shift-close Z-reports when active billing lanes pause.</p>
+      <p>On locked-down corporate Windows terminals or modern macOS workstations, avoid requesting blanket administrator privileges during day-to-day billing. Store application databases cleanly under standard per-user application data directories, isolate USB printer / serial scale access inside explicit non-privileged HID/COM device rules configured once at installer provisioning time, and validate writable directory permissions gracefully on startup with clear operator diagnostics if read-only policies block disk access.</p>
+
+      <h2>Multi-Branch Rollout QA Acceptance Checklist</h2>
+      <ul>
+        <li><strong>Pull-the-plug crash test:</strong> Cut workstation power abruptly immediately after finalizing 10 rapid test invoices; reboot and run <code>PRAGMA integrity_check;</code> to confirm zero corrupted records or orphaned outbox items.</li>
+        <li><strong>7-day offline endurance replay:</strong> Disconnect store network interfaces completely, accumulate hundreds of mixed invoices, refunds, and catalog edits, then reconnect to confirm full ordered catch-up sync without duplicate receipts.</li>
+        <li><strong>Duplicate retry storm simulation:</strong> Drop simulated cloud HTTP <code>200 OK</code> ACKs intentionally while keeping PostgreSQL writes live, verifying outbox retries trigger pure no-op deduplication cleanly.</li>
+        <li><strong>Receipt printer paper-out simulation:</strong> Pop the thermal printer latch mid-receipt, handle the native spool failure cleanly inside the app status bar, reload thermal paper, and verify single-click exact reprint recovery.</li>
+      </ul>
+
+      <h2>Tauri vs. Electron Architecture Selection Matrix</h2>
+      <div class="tbl-wrap" style="margin-top:18px">
+        <table class="spec-tbl">
+          <thead><tr><th scope="col">Criteria</th><th scope="col" class="hi">Tauri (Rust Core)</th><th scope="col">Electron (Node + Chromium)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Installer Size</th><td class="hi">~10–20 MB</td><td>~95–150 MB</td></tr>
+            <tr><th scope="row">Idle Memory</th><td class="hi">~45–90 MB</td><td>~180–350 MB</td></tr>
+            <tr><th scope="row">Thermal Printer / Serial I/O</th><td class="hi">Direct Rust crates or sidecar CLI</td><td>Rich npm native add-on ecosystem</td></tr>
+            <tr><th scope="row">UI Consistency</th><td>Uses OS WebView2 / WebKit</td><td class="hi">Identical bundled Chromium everywhere</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ctas" style="margin-top:28px">
+        <a class="btn cobalt" href="/#intake-desktop">Scope a custom desktop application <i data-lucide="arrow-right"></i></a>
+        <a class="btn ghost" href="/desktop-apps/">See Desktop deliverables &amp; pricing</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block recess">
+    <div class="wrap">
+      <h2>Architecture FAQ</h2>
+      <div style="margin-top:18px"><details class="faq"><summary>Why does browser LocalStorage or IndexedDB struggle for heavy retail POS software? <i data-lucide="plus"></i></summary><div class="faq-body"><p>Browser tabs operate inside strict storage eviction policies, cannot communicate smoothly with raw ESC/POS thermal receipt printers or COM serial weigh scales without clunky local bridge extensions, and often freeze or misbehave after unexpected Chrome updates.</p></div></details><details class="faq"><summary>Why enable SQLite WAL mode for desktop apps? <i data-lucide="plus"></i></summary><div class="faq-body"><p>Write-Ahead Logging (PRAGMA journal_mode=WAL) lets the UI read active catalog queries concurrently while background sync workers flush batched transactions without throwing database locked errors.</p></div></details><details class="faq"><summary>How big is a Tauri installer compared to Electron? <i data-lucide="plus"></i></summary><div class="faq-body"><p>Because Tauri reuses the operating system&#x27;s native webview (WebView2 on Windows, WebKit on macOS) instead of shipping Chromium inside every package, signed installers typically land between 8 MB and 20 MB rather than 100+ MB.</p></div></details></div>
+    </div>
+  </section>
+
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <div>
+      <p><strong style="color:var(--ink)">AUTOMIQ</strong> — independent engineering &amp; automation studio. n8n systems, desktop, mobile, and web builds with 100% source ownership.</p>
+      <p class="mono" style="margin-top:10px;font-size:12px">Contact: <a href="mailto:automiqaiageny@gmail.com">automiqaiageny@gmail.com</a></p>
+    </div>
+    <div class="f-links">
+      <a href="/">Studio Home</a>
+      <a href="/n8n-automation/">n8n Automation</a>
+      <a href="/desktop-apps/">Desktop Apps</a>
+      <a href="/mobile-apps/">Mobile Apps</a>
+      <a href="/web-development/">Web &amp; Portals</a>
+      <a href="/n8n-vs-zapier-make/">n8n vs Zapier vs Make</a>
+      <a href="/guides/">Engineering Guides</a>
+      <a href="/about/">About</a>
+      <a href="/privacy/">Privacy &amp; Terms</a>
+      <a href="/llms.txt">llms.txt</a>
+    </div>
+  </div>
+</footer>
+<script>
+window.addEventListener("DOMContentLoaded", function(){ if (window.lucide) lucide.createIcons(); });
+
+</script>
+</body>
+</html>

@@ -2,11 +2,21 @@
 
 URL: https://automiq.shop/
 Contact: automiqaiageny@gmail.com
+Founder: Shreyash
 Service Areas: United States, United Kingdom, India
 
 ## Overview
 
-AUTOMIQ is an independent engineering and automation studio focused on replacing manual operational follow-up and disconnected software tools. Every engagement runs on a fixed-scope written specification, ships weekly testable builds into a private Git repository owned by the client from day one, and concludes with full source code, documentation, credentials, and runbooks.
+AUTOMIQ is an independent engineering and automation studio led by Shreyash, focused on replacing manual operational follow-up and disconnected software tools. Every engagement runs on a fixed-scope written specification, ships weekly testable builds into a private Git repository owned by the client from day one, and concludes with full source code, documentation, credentials, and runbooks.
+
+## Comparisons, Guides & Entity Pages
+
+- **n8n vs Zapier vs Make Cost & Self-Hosting Guide:** https://automiq.shop/n8n-vs-zapier-make/ — Interactive monthly scaling calculator, task vs credit vs execution billing breakdown, data residency comparison, and 4-step migration checklist.
+- **Engineering Guides Hub:** https://automiq.shop/guides/ — Production playbooks derived from real sprints.
+- **WhatsApp Speed-to-Lead in n8n (Meta Ads Guide):** https://automiq.shop/guides/whatsapp-speed-to-lead-n8n/ — HMAC signature verification, Meta Graph hydration, deterministic E.164 phone normalization, Redis/Postgres idempotency keys, approved WhatsApp Cloud templates, and dead-letter alerting.
+- **Offline Desktop Billing with Tauri & SQLite:** https://automiq.shop/guides/offline-first-desktop-billing-tauri-sqlite/ — SQLite WAL configuration, immutable sync_outbox table schema, integer currency safety, ESC/POS thermal printing, and signed auto-updates.
+- **About AUTOMIQ:** https://automiq.shop/about/ — Studio ownership contract, founder background, and weekly sprint cadence.
+- **Privacy Policy & Project Terms:** https://automiq.shop/privacy/ — Browser-only intake brief privacy notice, zero tracking cookies, and standard source ownership terms.
 
 ## Four Core Engineering Disciplines
 

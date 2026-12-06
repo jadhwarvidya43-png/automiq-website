@@ -216,6 +216,28 @@
 }
 </script>
 <script defer src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "where": {
+        "href_matches": [
+          "/n8n-automation/",
+          "/desktop-apps/",
+          "/mobile-apps/",
+          "/web-development/",
+          "/n8n-vs-zapier-make/",
+          "/guides/",
+          "/guides/whatsapp-speed-to-lead-n8n/",
+          "/guides/offline-first-desktop-billing-tauri-sqlite/",
+          "/about/"
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
 <style>
   :root{
     --paper:#FAF9F6; --card:#FFFFFF; --line:#E5E2DC; --recess:#F2EFE9;
@@ -292,7 +314,7 @@
   .insp-tab:last-child{border-right:none}
   .insp-tab[aria-selected="true"]{background:var(--card);color:var(--cobalt);box-shadow:inset 0 -2px 0 var(--cobalt)}
   .insp-body{padding:20px}
-  .insp-body h3{font-family:var(--serif);font-size:22px;font-weight:600;margin:0 0 6px}
+  .insp-body h2.insp-title{font-family:var(--serif);font-size:22px;font-weight:600;margin:0 0 6px}
   .insp-body .artifact{font-family:var(--mono);font-size:12px;color:var(--cobalt);background:var(--cobalt-tint);display:inline-block;padding:3px 8px;margin-bottom:14px}
   .insp-list{list-style:none;margin:0 0 16px;padding:0}
   .insp-list li{display:flex;gap:9px;font-size:14px;color:var(--ink-2);padding:5px 0}
@@ -343,6 +365,16 @@
   table.cmp th,table.cmp td{text-align:left;padding:12px 14px;border-top:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
   table.cmp thead th{border-top:none;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
   table.cmp tbody th{color:var(--ink);font-weight:700;width:22%}
+  .arch-fig{margin:28px 0 0;background:var(--card);border:1px solid var(--line);padding:16px}
+  .arch-fig img{width:100%;height:auto;display:block}
+  .arch-fig figcaption{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin-top:10px}
+  .res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+  @media(max-width:860px){.res-grid{grid-template-columns:1fr}}
+  .res-card{background:var(--card);border:1px solid var(--line);padding:20px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:8px}
+  .res-card:hover{border-color:var(--cobalt)}
+  .res-card .rc-tag{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--cobalt)}
+  .res-card strong{font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.25;color:var(--ink)}
+  .res-card span{font-size:13.5px;color:var(--ink-2)}
   table.cmp th.hi,table.cmp td.hi{background:var(--cobalt-tint);color:var(--ink)}
   table.cmp thead th.hi{color:var(--cobalt);font-weight:700}
 
@@ -463,7 +495,8 @@
       <a href="#disciplines">Disciplines</a>
       <a href="#blueprints">Blueprints</a>
       <a href="#pricing">Pricing</a>
-      <a href="#process">Process</a>
+      <a href="/guides/">Guides</a>
+      <a href="/about/">About</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="btn nav-cta" href="#intake">Start a project <i data-lucide="arrow-right"></i></a>
@@ -509,7 +542,7 @@
             <span class="mono" style="font-size:11px;color:var(--ink-3)">v1.0</span>
           </div>
           <div class="insp-tabs" role="tablist" aria-label="Build targets" id="inspTabs"><button class="insp-tab" type="button" id="insp-tab-n8n" role="tab" aria-controls="inspBody" aria-selected="true" data-id="n8n">n8n</button><button class="insp-tab" type="button" id="insp-tab-desktop" role="tab" aria-controls="inspBody" aria-selected="false" data-id="desktop">Desktop</button><button class="insp-tab" type="button" id="insp-tab-mobile" role="tab" aria-controls="inspBody" aria-selected="false" data-id="mobile">Mobile</button><button class="insp-tab" type="button" id="insp-tab-web" role="tab" aria-controls="inspBody" aria-selected="false" data-id="web">Web</button></div>
-          <div class="insp-body" id="inspBody" role="tabpanel" aria-labelledby="insp-tab-n8n"><h3>n8n Automation Systems</h3><span class="artifact">DELIVERABLE — workflow.json + Docker Compose + runbook</span><ul class="insp-list"><li><span>Self-hosted (Docker) or n8n Cloud workflows, versioned as exported JSON</span></li><li><span>Idempotent webhooks — duplicate events never create duplicate records</span></li><li><span>CRM, WhatsApp, and email sync with field-level mapping documented</span></li><li><span>Error-retry with dead-letter queue and failure alerts to your channel</span></li></ul><div class="insp-specs"><div class="spec"><dt>Runtime</dt><dd>Docker / n8n Cloud</dd></div><div class="spec"><dt>Trigger</dt><dd>Webhook · Schedule · App event</dd></div><div class="spec"><dt>Failure handling</dt><dd>Retry + DLQ + alert</dd></div><div class="spec"><dt>Handover</dt><dd>JSON export + runbook</dd></div></div></div>
+          <div class="insp-body" id="inspBody" role="tabpanel" aria-labelledby="insp-tab-n8n"><h2 class="insp-title">n8n Automation Systems</h2><span class="artifact">DELIVERABLE — workflow.json + Docker Compose + runbook</span><ul class="insp-list"><li><span>Self-hosted (Docker) or n8n Cloud workflows, versioned as exported JSON</span></li><li><span>Idempotent webhooks — duplicate events never create duplicate records</span></li><li><span>CRM, WhatsApp, and email sync with field-level mapping documented</span></li><li><span>Error-retry with dead-letter queue and failure alerts to your channel</span></li></ul><div class="insp-specs"><div class="spec"><dt>Runtime</dt><dd>Docker / n8n Cloud</dd></div><div class="spec"><dt>Trigger</dt><dd>Webhook · Schedule · App event</dd></div><div class="spec"><dt>Failure handling</dt><dd>Retry + DLQ + alert</dd></div><div class="spec"><dt>Handover</dt><dd>JSON export + runbook</dd></div></div></div>
         </div>
       </div>
     </div>
@@ -612,6 +645,27 @@
           <div id="faqList"><details class="faq"><summary>Who owns the code and the accounts?</summary><div class="faq-body"><p>You do. The Git repository lives in your account, hosting and app-store accounts are created in your name, and credentials are handed over at delivery. If we part ways, everything keeps running without us — that is the point of the handover documentation.</p></div></details><details class="faq"><summary>We already use some tools — can n8n connect to them?</summary><div class="faq-body"><p>Almost certainly. n8n has native nodes for most CRMs, spreadsheets, email, and messaging tools, and anything with a REST API or webhooks can be connected directly. On the scope call we check each of your tools and state plainly which connections are standard, which need custom work, and which are not possible.</p></div></details><details class="faq"><summary>Do you handle Play Store and App Store submission?</summary><div class="faq-body"><p>Yes — store accounts in your name, listings, screenshots, review responses, and fixes for rejections are part of a mobile build. You keep the developer accounts; we prepare everything inside them. Note that Apple and Google review timelines are theirs, not ours, and we say so in the schedule.</p></div></details><details class="faq"><summary>How do payments and milestones work?</summary><div class="faq-body"><p>Sprints are typically 50% to start and 50% on delivery. Larger builds are split into milestone payments, each released when the corresponding staged build is in your hands. The full schedule is in the written quote — no hourly billing, no surprise invoices.</p></div></details><details class="faq"><summary>What happens after launch if something breaks?</summary><div class="faq-body"><p>Every tier includes a post-launch fix window for defects against the agreed scope. Automation systems also ship with failure alerts and a dead-letter queue, so a broken integration surfaces immediately instead of silently dropping leads. Ongoing cover is what the retainer is for.</p></div></details><details class="faq"><summary>Can you work with our existing developer or IT person?</summary><div class="faq-body"><p>Yes. Because everything is in your repository with documentation, your developer can review, co-build, or take over at any point. We would rather be checked than trusted blindly.</p></div></details><details class="faq"><summary>How much does custom n8n automation or app development cost?</summary><div class="faq-body"><p>Fixed-scope Automation / Site Sprints start at $1,800 USD (₹1,50,000 for Indian clients) with a typical 1–3 week turnaround for n8n workflows and 2–5 weeks for websites. Full App &amp; Platform Builds start at $4,500 USD (₹3,75,000), and ongoing retainers start at $900/month (₹75,000).</p></div></details><details class="faq"><summary>Why choose self-hosted n8n workflows instead of Zapier or Make?</summary><div class="faq-body"><p>Self-hosted n8n eliminates recurring per-task SaaS fees as volume grows and keeps credentials and logs on your own Docker infrastructure. Every AUTOMIQ n8n delivery includes exported versioned workflow JSON, idempotent webhook checks, dead-letter queue alerting, and a restart runbook.</p></div></details></div>
         </div>
       </div>
+      <figure class="arch-fig">
+        <img src="/assets/automiq-delivery-architecture.png" width="960" height="440" fetchpriority="high" alt="AUTOMIQ 4-stage engineering delivery model: written scope and fixed quote, private client Git repository from day one, weekly staged builds with dead-letter or Lighthouse QA, and full source code plus runbook handover." />
+        <figcaption>Figure 1 — Every sprint or platform build runs inside a client-owned private repository from day one and ends with verified runbooks and developer access transfer.</figcaption>
+      </figure>
+      <div class="res-grid" aria-label="Technical guides and comparisons">
+        <a class="res-card" href="/n8n-vs-zapier-make/">
+          <span class="rc-tag">Cost Comparison</span>
+          <strong>n8n vs Zapier vs Make: Scaling &amp; Pricing Calculator</strong>
+          <span>Compare per-task vs. per-execution costs across 1k–50k monthly runs before picking a stack.</span>
+        </a>
+        <a class="res-card" href="/guides/whatsapp-speed-to-lead-n8n/">
+          <span class="rc-tag">Implementation Guide</span>
+          <strong>WhatsApp Speed-to-Lead for Meta Ads in n8n</strong>
+          <span>Webhook schema, E.164 normalization, deduplication, template rules, and dead-letter alerts.</span>
+        </a>
+        <a class="res-card" href="/guides/offline-first-desktop-billing-tauri-sqlite/">
+          <span class="rc-tag">Systems Architecture</span>
+          <strong>Offline-First Desktop Billing with Tauri &amp; SQLite</strong>
+          <span>WAL mode, append-only sync queues, and direct thermal printer integration without cloud outages.</span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -622,7 +676,7 @@
       <p class="sec-lede">Five minutes here saves a week of back-and-forth. Fill this in and you get a structured brief you can copy or send straight to our inbox — we reply within one working day with questions or a scoping call time.</p>
       <div class="sec-rule"></div>
       <div class="intake-grid">
-        <form class="intake" id="intakeForm" novalidate>
+        <form class="intake" id="intakeForm" novalidate toolname="build_project_brief" tooldescription="Build a structured automation or custom software project brief locally for AUTOMIQ across n8n, desktop, mobile, or web targets.">
           <div class="field" id="f-scope">
             <span class="flabel" id="scopeLabel">What are we building? <span class="req">*</span></span>
             <div class="pills" id="scopePills" role="group" aria-labelledby="scopeLabel"></div>
@@ -692,9 +746,10 @@ formatted into a single message you can send as-is.</pre>
       <a href="/desktop-apps/">Desktop Apps</a>
       <a href="/mobile-apps/">Mobile Apps</a>
       <a href="/web-development/">Web &amp; Portals</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-      <a href="#intake">Start a project</a>
+      <a href="/n8n-vs-zapier-make/">n8n vs Zapier vs Make</a>
+      <a href="/guides/">Engineering Guides</a>
+      <a href="/about/">About</a>
+      <a href="/privacy/">Privacy &amp; Terms</a>
       <a href="/llms.txt">llms.txt</a>
     </div>
   </div>
@@ -858,7 +913,7 @@ function selectInspector(id){
   inspTabs.querySelectorAll(".insp-tab").forEach(b => b.setAttribute("aria-selected", b.dataset.id===id ? "true" : "false"));
   inspBody.setAttribute("aria-labelledby", "insp-tab-" + t.id);
   inspBody.innerHTML =
-    '<h3>' + t.title + '</h3>' +
+    '<h2 class="insp-title">' + t.title + '</h2>' +
     '<span class="artifact">' + t.artifact + '</span>' +
     '<ul class="insp-list">' + t.points.map(p => '<li><i data-lucide="check"></i><span>' + p + '</span></li>').join("") + '</ul>' +
     '<div class="insp-specs">' + t.specs.map(s => '<div class="spec"><dt>' + s[0] + '</dt><dd>' + s[1] + '</dd></div>').join("") + '</div>';
@@ -1101,14 +1156,17 @@ navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
   menuBtn.setAttribute("aria-expanded", "false");
 }));
 
-const initScope = new URLSearchParams(window.location.search).get("scope");
+const rawHash = window.location.hash || "";
+const hashScopeMatch = rawHash.match(/^#intake(?:-|\?scope=)(n8n|desktop|mobile|web)$/);
+const initScope = (hashScopeMatch && hashScopeMatch[1]) || new URLSearchParams(window.location.search).get("scope");
 if (initScope && SITE.disciplines.some(d => d.id === initScope)) {
   selectScope(initScope, true);
 }
 renderPricing();
 refreshIcons();
-if (window.location.hash) {
-  const hashTarget = document.querySelector(window.location.hash);
+if (rawHash) {
+  const cleanSel = rawHash.startsWith("#intake") ? "#intake" : rawHash;
+  const hashTarget = /^#[A-Za-z0-9_-]+$/.test(cleanSel) ? document.querySelector(cleanSel) : null;
   if (hashTarget) requestAnimationFrame(() => hashTarget.scrollIntoView({ behavior: "auto" }));
 }
 window.addEventListener("DOMContentLoaded", refreshIcons);

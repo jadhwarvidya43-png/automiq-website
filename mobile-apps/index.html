@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#0F4C81" />
 <title>Offline Android &amp; iOS Mobile Apps — AUTOMIQ</title>
-<meta name="description" content="Cross-platform Android (.aab) and iOS (.ipa) mobile apps with offline-first sync, biometrics, UPI/Stripe payments, and full Play Store / App Store launch." />
+<meta name="description" content="React Native &amp; Flutter customer and field-ops apps (.aab + .ipa) with offline-first queues, biometric login, UPI/Stripe billing, and App Store launch." />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <link rel="canonical" href="https://automiq.shop/mobile-apps/" />
 <link rel="alternate" type="text/plain" title="LLM Context" href="https://automiq.shop/llms.txt" />
@@ -19,7 +19,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="AUTOMIQ" />
 <meta property="og:title" content="Offline Android &amp; iOS Mobile Apps — AUTOMIQ" />
-<meta property="og:description" content="Cross-platform Android (.aab) and iOS (.ipa) mobile apps with offline-first sync, biometrics, UPI/Stripe payments, and full Play Store / App Store launch." />
+<meta property="og:description" content="React Native &amp; Flutter customer and field-ops apps (.aab + .ipa) with offline-first queues, biometric login, UPI/Stripe billing, and App Store launch." />
 <meta property="og:url" content="https://automiq.shop/mobile-apps/" />
 <meta property="og:image" content="https://automiq.shop/og-image.png" />
 <meta property="og:image:width" content="1200" />
@@ -27,7 +27,7 @@
 <meta property="og:image:alt" content="Offline Android &amp; iOS Mobile Apps — AUTOMIQ" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Offline Android &amp; iOS Mobile Apps — AUTOMIQ" />
-<meta name="twitter:description" content="Cross-platform Android (.aab) and iOS (.ipa) mobile apps with offline-first sync, biometrics, UPI/Stripe payments, and full Play Store / App Store launch." />
+<meta name="twitter:description" content="React Native &amp; Flutter customer and field-ops apps (.aab + .ipa) with offline-first queues, biometric login, UPI/Stripe billing, and App Store launch." />
 <meta name="twitter:image" content="https://automiq.shop/og-image.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -59,7 +59,7 @@
       "@id": "https://automiq.shop/mobile-apps/#service",
       "name": "Android & iOS Mobile Apps",
       "serviceType": "Android & iOS Mobile Apps",
-      "description": "AUTOMIQ develops cross-platform Android and iOS mobile apps using React Native or Flutter starting at $4,500 USD (₹3,75,000 INR) over 4–8 weeks. Builds include release .aab and .ipa artifacts, conflict-safe offline storage, biometric login, Razorpay/Stripe payments, and complete Google Play & Apple App Store submission under your developer accounts.",
+      "description": "AUTOMIQ engineers cross-platform Android and iOS applications using React Native or Flutter starting at $4,500 USD (₹3,75,000 INR) in 4–8 weeks. Builds include release .aab and .ipa binaries, offline media/data queues, biometric login, UPI/card payments (Razorpay or Stripe), and full store submission handling.",
       "url": "https://automiq.shop/mobile-apps/",
       "provider": {
         "@id": "https://automiq.shop/#organization"
@@ -74,7 +74,7 @@
         "name": "App & Platform Build",
         "price": "4500",
         "priceCurrency": "USD",
-        "url": "https://automiq.shop/?scope=mobile#intake"
+        "url": "https://automiq.shop/#intake-mobile"
       }
     },
     {
@@ -82,7 +82,8 @@
       "@id": "https://automiq.shop/mobile-apps/#webpage",
       "url": "https://automiq.shop/mobile-apps/",
       "name": "Offline Android & iOS Mobile Apps — AUTOMIQ",
-      "description": "Cross-platform Android (.aab) and iOS (.ipa) mobile apps with offline-first sync, biometrics, UPI/Stripe payments, and full Play Store / App Store launch.",
+      "description": "React Native & Flutter customer and field-ops apps (.aab + .ipa) with offline-first queues, biometric login, UPI/Stripe billing, and App Store launch.",
+      "dateModified": "2026-12-06",
       "isPartOf": {
         "@id": "https://automiq.shop/#website"
       },
@@ -105,34 +106,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Who owns the Apple Developer and Google Play Console accounts?",
+          "name": "Who retains ownership of the Apple App Store and Google Play accounts?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You do. Both store accounts are registered under your business entity, and we work inside them via invited developer access so the app bundle IDs, signing keys, and user base remain 100% yours."
+            "text": "You register and own both developer accounts under your company entity. AUTOMIQ works as an invited developer inside your accounts, ensuring bundle IDs, signing keystores, and user metrics stay permanently yours."
           }
         },
         {
           "@type": "Question",
-          "name": "How do offline visit reports and photo uploads behave in low-signal areas?",
+          "name": "How do large inspection photos sync reliably on slow mobile connections?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Photos, GPS coordinates, and checklists are saved into encrypted local storage immediately without waiting for network requests. A background sync worker uploads payloads with retry backoff once connectivity stabilizes."
+            "text": "Images are compressed locally, saved with visit metadata into an encrypted queue, and uploaded asynchronously via resumable requests only when stable data or Wi-Fi is detected."
           }
         },
         {
           "@type": "Question",
-          "name": "Do you support both Razorpay (UPI) and Stripe payments?",
+          "name": "Can we accept UPI, Indian cards, and international USD cards in the same backend?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Depending on your client geography, we wire verified webhook-backed Razorpay (UPI, NetBanking, Indian cards) or Stripe checkout/subscriptions cleanly alongside server-side receipt verification."
+            "text": "Yes. Depending on your client mix, we wire Razorpay (UPI, NetBanking, domestic cards) or Stripe alongside strict server-side webhook verification before unlocking orders or subscriptions."
           }
         },
         {
           "@type": "Question",
-          "name": "How long does a full Android & iOS mobile build take?",
+          "name": "How long does a full mobile build take from scope to store submission?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A typical single-codebase mobile build takes 4–8 weeks starting at $4,500 USD (₹3,75,000 INR), with weekly TestFlight and Android internal test tracks plus 30 days of post-launch defect support."
+            "text": "Most mobile builds take 4–8 weeks starting at $4,500 USD (₹3,75,000 INR), featuring weekly TestFlight and Android internal test builds plus 30 days of post-launch defect coverage."
           }
         }
       ]
@@ -141,25 +142,49 @@
 }
 </script>
 <script defer src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "where": {
+        "href_matches": [
+          "/",
+          "/n8n-automation/",
+          "/desktop-apps/",
+          "/mobile-apps/",
+          "/web-development/",
+          "/n8n-vs-zapier-make/",
+          "/guides/",
+          "/guides/whatsapp-speed-to-lead-n8n/",
+          "/guides/offline-first-desktop-billing-tauri-sqlite/",
+          "/about/"
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
 <style>
 :root{
   --paper:#FAF9F6; --card:#FFFFFF; --line:#E5E2DC; --recess:#F2EFE9;
   --ink:#141413; --ink-2:#4A4844; --ink-3:#7A766E;
   --cobalt:#0F4C81; --cobalt-dark:#0B3A63; --cobalt-tint:#EAF1F7;
+  --ok:#1F7A3D;
   --serif:"Newsreader",Georgia,serif;
   --sans:"Plus Jakarta Sans",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:var(--cobalt)}
 :focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 .mono{font-family:var(--mono)}
 .lucide{width:17px;height:17px;stroke-width:1.75;flex:none}
 header.nav{position:sticky;top:0;z-index:50;background:rgba(250,249,246,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav-in{display:flex;align-items:center;gap:24px;height:64px}
+.nav-in{display:flex;align-items:center;gap:22px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
 .brand-mark{width:30px;height:30px;border:1.5px solid var(--ink);display:grid;place-items:center;font-family:var(--mono);font-weight:600;font-size:13px;background:var(--card)}
 .brand-name{font-weight:800;letter-spacing:.02em;font-size:16px}
@@ -175,15 +200,16 @@ nav.links a[aria-current="page"],nav.links a:hover{color:var(--cobalt)}
 .btn.ghost:hover{background:var(--cobalt-tint);color:var(--cobalt);border-color:var(--cobalt)}
 @media(max-width:860px){nav.links{display:none}}
 .hero{padding:48px 0 52px;border-bottom:1px solid var(--line)}
-.crumb{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-bottom:18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.crumb{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-bottom:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .crumb a{color:var(--ink-2);text-decoration:none}
 .crumb a:hover{color:var(--cobalt)}
 .hero-tag{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--cobalt);display:flex;align-items:center;gap:10px;margin:0 0 16px}
 .hero-tag::before{content:"";width:24px;height:1px;background:var(--cobalt)}
 h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4.2vw,50px);line-height:1.1;margin:0 0 18px}
 h1 em{font-style:italic;color:var(--cobalt)}
-.lede{font-size:17.5px;color:var(--ink-2);max-width:66ch;margin:0 0 26px}
-.answer-box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--cobalt);padding:20px 22px;margin:24px 0 26px}
+.lede{font-size:17.5px;color:var(--ink-2);max-width:68ch;margin:0 0 24px}
+.meta-byline{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin:0 0 20px;display:flex;gap:14px;flex-wrap:wrap}
+.answer-box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--cobalt);padding:20px 22px;margin:22px 0 26px}
 .answer-box .k{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--cobalt);font-weight:600;margin-bottom:6px;display:block}
 .answer-box p{margin:0;font-size:15px;color:var(--ink-2)}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--card);margin-bottom:26px}
@@ -196,10 +222,11 @@ h1 em{font-style:italic;color:var(--cobalt)}
 section.block{padding:56px 0}
 section.recess{background:var(--recess);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 h2{font-family:var(--serif);font-weight:500;font-size:clamp(26px,3vw,34px);margin:0 0 12px}
+h3{font-family:var(--serif);font-size:21px;font-weight:600;margin:0 0 10px}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-@media(max-width:820px){.grid-2{grid-template-columns:1fr}}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:860px){.grid-2,.grid-3{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--line);padding:24px}
-.card h3{font-family:var(--serif);font-size:21px;font-weight:600;margin:0 0 12px}
 .card h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);margin:16px 0 8px}
 .card ul{list-style:none;margin:0;padding:0}
 .card ul li{padding:4px 0 4px 18px;position:relative;font-size:14.5px;color:var(--ink-2)}
@@ -210,6 +237,35 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(26px,3vw,34px);margi
 .flow .node{font-family:var(--mono);font-size:11.5px;border:1px solid var(--line);background:var(--paper);padding:5px 8px}
 .flow .arr{color:var(--cobalt);font-family:var(--mono);font-size:12px}
 .bp-id{font-family:var(--mono);font-size:11px;color:var(--cobalt);background:var(--cobalt-tint);padding:3px 8px;display:inline-block;margin-bottom:10px}
+.fig{background:var(--card);border:1px solid var(--line);padding:16px;margin:24px 0 0}
+.fig img{width:100%;height:auto;display:block}
+.fig figcaption{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin-top:10px}
+.tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);padding:18px 22px;margin-top:20px}
+table.spec-tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:600px}
+table.spec-tbl th,table.spec-tbl td{text-align:left;padding:12px 14px;border-top:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+table.spec-tbl thead th{border-top:none;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+table.spec-tbl tbody th{color:var(--ink);font-weight:700}
+table.spec-tbl th.hi,table.spec-tbl td.hi{background:var(--cobalt-tint);color:var(--ink)}
+table.spec-tbl thead th.hi{color:var(--cobalt)}
+.prose{max-width:74ch}
+.prose p{color:var(--ink-2);margin:0 0 16px;font-size:16px}
+.prose h2{margin-top:34px}
+.prose h3{margin-top:24px}
+.prose ul,.prose ol{color:var(--ink-2);padding-left:20px;margin:0 0 18px}
+.prose li{margin:6px 0}
+pre.codebox{background:#141413;color:#EDEAE2;padding:18px 20px;overflow:auto;font-family:var(--mono);font-size:12.8px;line-height:1.55;margin:16px 0 22px}
+.calc-box{background:var(--card);border:1px solid var(--line);padding:24px;margin-top:22px}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+@media(max-width:640px){.calc-grid{grid-template-columns:1fr}}
+.calc-box label{display:block;font-weight:700;font-size:13.5px;margin-bottom:6px}
+.calc-box input,.calc-box select{width:100%;border:1px solid var(--line);background:var(--paper);padding:10px 12px;font-family:var(--mono);font-size:14px}
+.calc-out{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:700px){.calc-out{grid-template-columns:1fr}}
+.calc-stat{background:var(--paper);border:1px solid var(--line);padding:14px}
+.calc-stat.best{background:var(--cobalt-tint);border-color:var(--cobalt)}
+.calc-stat span.k{display:block;font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--ink-3)}
+.calc-stat strong{display:block;font-family:var(--mono);font-size:22px;margin-top:4px;color:var(--ink)}
+.calc-stat small{display:block;font-size:12.5px;color:var(--ink-2);margin-top:4px}
 details.faq{background:var(--card);border:1px solid var(--line);margin-bottom:10px}
 details.faq summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:700;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 details.faq summary::-webkit-details-marker{display:none}
@@ -237,24 +293,23 @@ footer .f-links a:hover{color:var(--cobalt)}
       <span class="brand-mark">A/</span>
       <span><span class="brand-name">AUTOMIQ</span><span class="brand-sub">Engineering &amp; Automation Studio</span></span>
     </a>
-    <nav class="links" aria-label="Primary"><a href="/n8n-automation/">n8n</a><a href="/desktop-apps/">Desktop</a><a href="/mobile-apps/" aria-current="page">Mobile</a><a href="/web-development/">Web</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a></nav>
-    <a class="btn" href="/?scope=mobile#intake">Start a project <i data-lucide="arrow-right"></i></a>
+    <nav class="links" aria-label="Primary"><a href="/n8n-automation/">n8n</a><a href="/desktop-apps/">Desktop</a><a href="/mobile-apps/" aria-current="page">Mobile</a><a href="/web-development/">Web</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav>
+    <a class="btn" href="/#intake-mobile">Start a project <i data-lucide="arrow-right"></i></a>
   </div>
 </header>
-
 <main>
+
   <div class="hero">
     <div class="wrap">
-      <nav class="crumb" aria-label="Breadcrumb">
-        <a href="/">Home</a><span>/</span><span>Android &amp; iOS Mobile Apps</span>
-      </nav>
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Android &amp; iOS Mobile Apps</span></nav>
       <p class="hero-tag">Discipline 03 · Cross-Platform Mobile</p>
       <h1>Android &amp; iOS apps, <em>built to work without signal.</em></h1>
-      <p class="lede">We ship single-codebase customer apps, field-staff tools, and ordering portals using React Native or Flutter — complete with offline queues, biometrics, payments, and end-to-end Play Store and App Store submission in your own accounts.</p>
+      <p class="lede">We build cross-platform customer booking apps, B2B ordering portals, and field-technician workflows in React Native or Flutter — engineered for weak-signal zones and released under your own Play Store and App Store developer accounts.</p>
+      <p class="meta-byline"><span>Maintained by <a href="/about/">Shreyash, Founder at AUTOMIQ</a></span><span>Updated Dec 6, 2026</span></p>
 
       <div class="answer-box">
         <span class="k">Direct summary</span>
-        <p>AUTOMIQ develops cross-platform Android and iOS mobile apps using React Native or Flutter starting at $4,500 USD (₹3,75,000 INR) over 4–8 weeks. Builds include release .aab and .ipa artifacts, conflict-safe offline storage, biometric login, Razorpay/Stripe payments, and complete Google Play &amp; Apple App Store submission under your developer accounts.</p>
+        <p>AUTOMIQ engineers cross-platform Android and iOS applications using React Native or Flutter starting at $4,500 USD (₹3,75,000 INR) in 4–8 weeks. Builds include release .aab and .ipa binaries, offline media/data queues, biometric login, UPI/card payments (Razorpay or Stripe), and full store submission handling.</p>
       </div>
 
       <dl class="facts">
@@ -264,27 +319,48 @@ footer .f-links a:hover{color:var(--cobalt)}
       </dl>
 
       <div class="ctas">
-        <a class="btn cobalt" href="/?scope=mobile#intake">Scope this build <i data-lucide="arrow-down-right"></i></a>
-        <a class="btn ghost" href="/#pricing">See full pricing</a>
+        <a class="btn cobalt" href="/#intake-mobile">Scope this build <i data-lucide="arrow-down-right"></i></a>
+        <a class="btn ghost" href="/#pricing">Compare sprint vs. retainer</a>
       </div>
+
+      <figure class="fig">
+        <img src="/assets/mobile-web-architecture.png" width="960" height="440" fetchpriority="high" alt="Shared backend API architecture linking React Native/Flutter offline mobile clients, Next.js web portals, and FastAPI/Node PostgreSQL servers." />
+        <figcaption>Shared backend API architecture linking React Native/Flutter offline mobile clients, Next.js web portals, and FastAPI/Node PostgreSQL servers.</figcaption>
+      </figure>
     </div>
   </div>
 
   <section class="block">
     <div class="wrap">
-      <h2>Deliverables &amp; Engineering Stack</h2>
+      <h2>When Businesses Commission This &amp; What Ships</h2>
       <div class="grid-2" style="margin-top:20px">
         <div class="card">
-          <h3>Typical handover deliverables</h3>
-          <ul><li>Production Android (.aab) and iOS (.ipa) builds from one repository</li><li>Offline-first on-device storage with automatic background sync</li><li>Push notifications, OTP login, and Face ID / Touch ID / biometric lock</li><li>UPI, card, and subscription payments via Razorpay or Stripe</li><li>Google Play Console and App Store Connect listing, compliance, and review handling</li></ul>
+          <h3>Operational triggers we solve</h3>
+          <ul><li>Technicians, surveyors, or delivery crews submitting paper forms because mobile browser portals time out on site.</li><li>Returning customers asking for instant one-tap reordering, service booking, and push notifications instead of bookmarking URLs.</li><li>Earlier freelance builds stalled in Apple App Review or left without documented build scripts or signing keys.</li><li>Businesses wanting mobile apps synchronized natively with an internal web admin portal and PostgreSQL database.</li></ul>
+          <h4>Related guides &amp; comparisons</h4>
+          <ul><li><a href="/web-development/">Pair Mobile With a Matching Next.js Admin Portal</a></li><li><a href="/desktop-apps/">Shared Architecture for Windows/macOS Desktop Clients</a></li></ul>
         </div>
         <div class="card">
-          <h3>Core technologies</h3>
-          <p style="margin:0 0 12px;font-size:14.5px;color:var(--ink-2)">Every engagement uses proven open-source or standard cloud primitives documented for easy internal handover.</p>
-          <div class="chips"><span class="chip">React Native</span><span class="chip">Flutter</span><span class="chip">FastAPI</span><span class="chip">Firebase</span><span class="chip">Razorpay / Stripe</span></div>
-          <h4>Regions served</h4>
-          <p style="margin:0;font-size:14.5px;color:var(--ink-2)">United States, United Kingdom, and India (USD or fixed INR billing).</p>
+          <h3>Typical handover deliverables</h3>
+          <ul><li>Signed Android App Bundle (.aab) and iOS archive (.ipa) from a single shared codebase</li><li>On-device SQLite/WatermelonDB offline layer synchronizing photos and forms in background</li><li>OTP, OAuth, and Face ID / Touch ID biometric authentication with role permissions</li><li>Payment flows supporting UPI, domestic cards, and international subscriptions via Razorpay or Stripe</li><li>Store listing assets, privacy nutrition labels, and Google Play / Apple review management</li></ul>
+          <h4>Core stack</h4>
+          <div class="chips"><span class="chip">React Native</span><span class="chip">Flutter</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">Firebase</span><span class="chip">Razorpay / Stripe</span></div>
         </div>
+      </div>
+
+      <h2 style="margin-top:44px">Reliability &amp; Edge-Case Engineering</h2>
+      <p class="lede" style="font-size:15.5px;margin-bottom:14px">Production systems fail at network boundaries, duplicate events, and unmonitored credentials. Every sprint addresses these failure points explicitly.</p>
+      <div class="tbl-wrap">
+        <table class="spec-tbl">
+          <thead><tr><th scope="col">Failure Vector</th><th scope="col">Without Engineering Controls</th><th scope="col" class="hi">AUTOMIQ Implementation</th></tr></thead>
+          <tbody><tr><th scope='row'>Zero Signal in Basements / Rural Sites</th><td>Upload spins endlessly and users lose photo/inspection inputs</td><td class='hi'>Payloads persist locally to SQLite first and drain in background chunks upon reconnect</td></tr><tr><th scope='row'>Unverified Payment Callbacks</th><td>Orders appear failed or unpaid when network switches mid-UPI</td><td class='hi'>Server-side Razorpay/Stripe webhooks verify authoritative settlement state</td></tr><tr><th scope='row'>App Store Review Rejections</th><td>Missing account deletion, permission descriptions, or login test credentials</td><td class='hi'>Review checklist compliance built into the sprint prior to initial TestFlight submission</td></tr><tr><th scope='row'>Split Android / iOS Parity</th><td>Two agencies charge double and ship mismatched releases</td><td class='hi'>Unified React Native / Flutter repository delivering simultaneous Android &amp; iOS builds</td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="prose" style="margin-top:42px;max-width:780px">
+        <h2>Field-Reliable Sync &amp; App Store Release Engineering</h2>
+        <p>Mobile software used outside clean office Wi-Fi fails quickly when forms assume constant connectivity. We engineer field-service and commerce apps around optimistic local storage queues so inspectors, drivers, and buyers finish multi-photo workflows offline without spinner stalls. Pending media compresses cleanly on-device and drains in predictable upload batches whenever cellular or Wi-Fi connectivity recovers.</p>
+        <p>Rather than handing over raw unbuilt source folders, we manage code signing certificates, provisioning profiles, privacy compliance questionnaires, and Play Console / App Store Connect metadata directly inside your legal developer accounts. Weekly TestFlight and Android internal test builds keep stakeholders testing real hardware interaction from week one until public store release.</p>
       </div>
     </div>
   </section>
@@ -292,25 +368,25 @@ footer .f-links a:hover{color:var(--cobalt)}
   <section class="block recess">
     <div class="wrap">
       <h2>Reference Blueprints</h2>
-      <div class="grid-2" style="margin-top:20px"><article class="card"><span class="bp-id">BP-04</span><h3>Field Staff App with Offline Visit Reports</h3><h4>The problem</h4><p style="margin:0;color:var(--ink-2);font-size:14.5px">Field technicians filled paper visit forms because cloud web portals failed inside basements, factories, and rural sites.</p><h4>System flow</h4><div class="flow"><span class="node">React Native app</span><span class="arr">&rarr;</span><span class="node">On-device queue</span><span class="arr">&rarr;</span><span class="node">Photo + GPS capture</span><span class="arr">&rarr;</span><span class="node">Background sync</span><span class="arr">&rarr;</span><span class="node">Manager dashboard</span></div><h4>Shipped handoff artifacts</h4><ul><li>.aab + .ipa builds</li><li>Store listings + screenshots</li><li>Sync API spec</li><li>Admin dashboard</li></ul></article></div>
+      <div class="grid-2" style="margin-top:20px"><article class="card"><span class="bp-id">BP-04</span><h3>Field Staff App with Offline Visit Reports</h3><h4>The problem</h4><p style="margin:0;color:var(--ink-2);font-size:14.5px">On-site inspectors resorted to paper clipboards and WhatsApp photos because web forms broke offline.</p><h4>System flow</h4><div class="flow"><span class="node">React Native UI</span><span class="arr">&rarr;</span><span class="node">On-device queue</span><span class="arr">&rarr;</span><span class="node">Photo + GPS capture</span><span class="arr">&rarr;</span><span class="node">Background retry sync</span><span class="arr">&rarr;</span><span class="node">Manager portal</span></div><h4>Shipped handoff artifacts</h4><ul><li>.aab + .ipa binaries</li><li>Store assets</li><li>Sync API specification</li><li>Web admin view</li></ul></article></div>
     </div>
   </section>
 
   <section class="block">
     <div class="wrap">
       <h2>Frequently Asked Questions</h2>
-      <div style="margin-top:18px"><details class="faq"><summary>Who owns the Apple Developer and Google Play Console accounts? <i data-lucide="plus"></i></summary><div class="faq-body"><p>You do. Both store accounts are registered under your business entity, and we work inside them via invited developer access so the app bundle IDs, signing keys, and user base remain 100% yours.</p></div></details><details class="faq"><summary>How do offline visit reports and photo uploads behave in low-signal areas? <i data-lucide="plus"></i></summary><div class="faq-body"><p>Photos, GPS coordinates, and checklists are saved into encrypted local storage immediately without waiting for network requests. A background sync worker uploads payloads with retry backoff once connectivity stabilizes.</p></div></details><details class="faq"><summary>Do you support both Razorpay (UPI) and Stripe payments? <i data-lucide="plus"></i></summary><div class="faq-body"><p>Yes. Depending on your client geography, we wire verified webhook-backed Razorpay (UPI, NetBanking, Indian cards) or Stripe checkout/subscriptions cleanly alongside server-side receipt verification.</p></div></details><details class="faq"><summary>How long does a full Android &amp; iOS mobile build take? <i data-lucide="plus"></i></summary><div class="faq-body"><p>A typical single-codebase mobile build takes 4–8 weeks starting at $4,500 USD (₹3,75,000 INR), with weekly TestFlight and Android internal test tracks plus 30 days of post-launch defect support.</p></div></details></div>
+      <div style="margin-top:18px"><details class="faq"><summary>Who retains ownership of the Apple App Store and Google Play accounts? <i data-lucide="plus"></i></summary><div class="faq-body"><p>You register and own both developer accounts under your company entity. AUTOMIQ works as an invited developer inside your accounts, ensuring bundle IDs, signing keystores, and user metrics stay permanently yours.</p></div></details><details class="faq"><summary>How do large inspection photos sync reliably on slow mobile connections? <i data-lucide="plus"></i></summary><div class="faq-body"><p>Images are compressed locally, saved with visit metadata into an encrypted queue, and uploaded asynchronously via resumable requests only when stable data or Wi-Fi is detected.</p></div></details><details class="faq"><summary>Can we accept UPI, Indian cards, and international USD cards in the same backend? <i data-lucide="plus"></i></summary><div class="faq-body"><p>Yes. Depending on your client mix, we wire Razorpay (UPI, NetBanking, domestic cards) or Stripe alongside strict server-side webhook verification before unlocking orders or subscriptions.</p></div></details><details class="faq"><summary>How long does a full mobile build take from scope to store submission? <i data-lucide="plus"></i></summary><div class="faq-body"><p>Most mobile builds take 4–8 weeks starting at $4,500 USD (₹3,75,000 INR), featuring weekly TestFlight and Android internal test builds plus 30 days of post-launch defect coverage.</p></div></details></div>
     </div>
   </section>
 
   <section class="block recess">
     <div class="wrap">
       <h2>Other Engineering Disciplines</h2>
-      <div class="rel-grid" style="margin-top:18px"><a class="rel" href="/n8n-automation/"><strong>n8n Automation Systems</strong><span>1–3 weeks &middot; $1,800 USD (≈ ₹1,50,000 INR)</span></a><a class="rel" href="/desktop-apps/"><strong>Desktop Applications</strong><span>3–6 weeks &middot; $4,500 USD (≈ ₹3,75,000 INR)</span></a><a class="rel" href="/web-development/"><strong>Websites &amp; Web Applications</strong><span>2–5 weeks &middot; $1,800 USD (sprint) / $4,500 USD (portal)</span></a></div>
+      <div class="rel-grid" style="margin-top:18px"><a class="rel" href="/n8n-automation/"><strong>n8n Automation Systems</strong><span>1–3 weeks &middot; $1,800 USD (≈ ₹1,50,000 INR)</span></a><a class="rel" href="/desktop-apps/"><strong>Desktop Applications</strong><span>3–6 weeks &middot; $4,500 USD (≈ ₹3,75,000 INR)</span></a><a class="rel" href="/web-development/"><strong>Websites &amp; Web Applications</strong><span>2–5 weeks &middot; $1,800 USD (site sprint) / $4,500 USD (portal)</span></a></div>
     </div>
   </section>
-</main>
 
+</main>
 <footer>
   <div class="wrap foot-in">
     <div>
@@ -323,12 +399,17 @@ footer .f-links a:hover{color:var(--cobalt)}
       <a href="/desktop-apps/">Desktop Apps</a>
       <a href="/mobile-apps/">Mobile Apps</a>
       <a href="/web-development/">Web &amp; Portals</a>
+      <a href="/n8n-vs-zapier-make/">n8n vs Zapier vs Make</a>
+      <a href="/guides/">Engineering Guides</a>
+      <a href="/about/">About</a>
+      <a href="/privacy/">Privacy &amp; Terms</a>
       <a href="/llms.txt">llms.txt</a>
     </div>
   </div>
 </footer>
 <script>
 window.addEventListener("DOMContentLoaded", function(){ if (window.lucide) lucide.createIcons(); });
+
 </script>
 </body>
 </html>

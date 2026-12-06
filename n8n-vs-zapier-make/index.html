@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#0F4C81" />
+<title>n8n vs Zapier vs Make: Cost &amp; Self-Hosting Guide — AUTOMIQ</title>
+<meta name="description" content="Compare n8n self-hosted vs Zapier and Make pricing, task vs execution billing units, scale calculator, and when migrating saves hundreds monthly." />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<link rel="canonical" href="https://automiq.shop/n8n-vs-zapier-make/" />
+<link rel="alternate" type="text/plain" title="LLM Context" href="https://automiq.shop/llms.txt" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon-48x48.png" sizes="48x48" type="image/png" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="AUTOMIQ" />
+<meta property="og:title" content="n8n vs Zapier vs Make: Cost &amp; Self-Hosting Guide — AUTOMIQ" />
+<meta property="og:description" content="Compare n8n self-hosted vs Zapier and Make pricing, task vs execution billing units, scale calculator, and when migrating saves hundreds monthly." />
+<meta property="og:url" content="https://automiq.shop/n8n-vs-zapier-make/" />
+<meta property="og:image" content="https://automiq.shop/assets/n8n-vs-zapier-cost-chart.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="n8n vs Zapier vs Make: Cost &amp; Self-Hosting Guide — AUTOMIQ" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="n8n vs Zapier vs Make: Cost &amp; Self-Hosting Guide — AUTOMIQ" />
+<meta name="twitter:description" content="Compare n8n self-hosted vs Zapier and Make pricing, task vs execution billing units, scale calculator, and when migrating saves hundreds monthly." />
+<meta name="twitter:image" content="https://automiq.shop/assets/n8n-vs-zapier-cost-chart.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://automiq.shop/n8n-vs-zapier-make/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://automiq.shop/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "n8n vs Zapier vs Make",
+          "item": "https://automiq.shop/n8n-vs-zapier-make/"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://automiq.shop/n8n-vs-zapier-make/#article",
+      "headline": "n8n vs Zapier vs Make: Scaling Cost, Ownership & Migration Guide",
+      "description": "Compare n8n self-hosted vs Zapier and Make pricing, task vs execution billing units, scale calculator, and when migrating saves hundreds monthly.",
+      "url": "https://automiq.shop/n8n-vs-zapier-make/",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "author": {
+        "@type": "Person",
+        "name": "Shreyash",
+        "url": "https://automiq.shop/about/"
+      },
+      "publisher": {
+        "@id": "https://automiq.shop/#organization"
+      },
+      "image": "https://automiq.shop/assets/n8n-vs-zapier-cost-chart.png"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://automiq.shop/n8n-vs-zapier-make/#webpage",
+      "url": "https://automiq.shop/n8n-vs-zapier-make/",
+      "name": "n8n vs Zapier vs Make: Cost & Self-Hosting Guide — AUTOMIQ",
+      "description": "Compare n8n self-hosted vs Zapier and Make pricing, task vs execution billing units, scale calculator, and when migrating saves hundreds monthly.",
+      "isPartOf": {
+        "@id": "https://automiq.shop/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://automiq.shop/n8n-vs-zapier-make/#breadcrumb"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://automiq.shop/n8n-vs-zapier-make/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is n8n billing different from Zapier and Make?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Zapier charges per action task and Make charges per module operation inside loops. n8n counts one full workflow execution regardless of how many steps or loop iterations occur inside that run, and self-hosted n8n Community Edition carries zero per-execution fees."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When should a business keep Zapier or Make instead of switching to n8n?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If your team runs under 1,000 tasks per month on non-sensitive data, needs niche SaaS apps with zero API docs, and has nobody available to maintain a VPS, managed cloud tools like Zapier or Make remain faster to set up."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does self-hosted n8n cost per month at 10,000+ workflow runs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The n8n Community Edition software license is free. Typical production hosting on a VPS with Docker Compose, PostgreSQL, and Redis runs roughly $10 to $40 per month for tens of thousands of monthly executions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can existing Zapier Zaps or Make scenarios be migrated safely without downtime?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We mirror new webhooks in parallel on staging n8n workflows, verify CRM and WhatsApp payloads against live inputs, and only flip webhooks over once parity passes."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script defer src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "where": {
+        "href_matches": [
+          "/",
+          "/n8n-automation/",
+          "/desktop-apps/",
+          "/mobile-apps/",
+          "/web-development/",
+          "/n8n-vs-zapier-make/",
+          "/guides/",
+          "/guides/whatsapp-speed-to-lead-n8n/",
+          "/guides/offline-first-desktop-billing-tauri-sqlite/",
+          "/about/"
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --paper:#FAF9F6; --card:#FFFFFF; --line:#E5E2DC; --recess:#F2EFE9;
+  --ink:#141413; --ink-2:#4A4844; --ink-3:#7A766E;
+  --cobalt:#0F4C81; --cobalt-dark:#0B3A63; --cobalt-tint:#EAF1F7;
+  --ok:#1F7A3D;
+  --serif:"Newsreader",Georgia,serif;
+  --sans:"Plus Jakarta Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--cobalt)}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono)}
+.lucide{width:17px;height:17px;stroke-width:1.75;flex:none}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(250,249,246,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:22px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand-mark{width:30px;height:30px;border:1.5px solid var(--ink);display:grid;place-items:center;font-family:var(--mono);font-weight:600;font-size:13px;background:var(--card)}
+.brand-name{font-weight:800;letter-spacing:.02em;font-size:16px}
+.brand-sub{font-family:var(--mono);font-size:10px;color:var(--ink-3);letter-spacing:.08em;text-transform:uppercase;display:block;line-height:1;margin-top:1px}
+nav.links{display:flex;gap:4px;margin-left:auto}
+nav.links a{color:var(--ink-2);text-decoration:none;font-size:14px;font-weight:600;padding:8px 10px;min-height:36px;display:inline-flex;align-items:center}
+nav.links a[aria-current="page"],nav.links a:hover{color:var(--cobalt)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-family:var(--sans);font-weight:700;font-size:14px;padding:10px 18px;cursor:pointer;text-decoration:none;min-height:44px;justify-content:center}
+.btn:hover{background:var(--cobalt);border-color:var(--cobalt)}
+.btn.cobalt{background:var(--cobalt);border-color:var(--cobalt)}
+.btn.cobalt:hover{background:var(--cobalt-dark)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--cobalt-tint);color:var(--cobalt);border-color:var(--cobalt)}
+@media(max-width:860px){nav.links{display:none}}
+.hero{padding:48px 0 52px;border-bottom:1px solid var(--line)}
+.crumb{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-bottom:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.crumb a{color:var(--ink-2);text-decoration:none}
+.crumb a:hover{color:var(--cobalt)}
+.hero-tag{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--cobalt);display:flex;align-items:center;gap:10px;margin:0 0 16px}
+.hero-tag::before{content:"";width:24px;height:1px;background:var(--cobalt)}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4.2vw,50px);line-height:1.1;margin:0 0 18px}
+h1 em{font-style:italic;color:var(--cobalt)}
+.lede{font-size:17.5px;color:var(--ink-2);max-width:68ch;margin:0 0 24px}
+.meta-byline{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin:0 0 20px;display:flex;gap:14px;flex-wrap:wrap}
+.answer-box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--cobalt);padding:20px 22px;margin:22px 0 26px}
+.answer-box .k{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--cobalt);font-weight:600;margin-bottom:6px;display:block}
+.answer-box p{margin:0;font-size:15px;color:var(--ink-2)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--card);margin-bottom:26px}
+.fact{padding:16px 18px}
+.fact + .fact{border-left:1px solid var(--line)}
+.fact dt{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3)}
+.fact dd{margin:4px 0 0;font-weight:700;font-size:15px}
+@media(max-width:720px){.facts{grid-template-columns:1fr}.fact + .fact{border-left:none;border-top:1px solid var(--line)}}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+section.block{padding:56px 0}
+section.recess{background:var(--recess);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(26px,3vw,34px);margin:0 0 12px}
+h3{font-family:var(--serif);font-size:21px;font-weight:600;margin:0 0 10px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:860px){.grid-2,.grid-3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);padding:24px}
+.card h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);margin:16px 0 8px}
+.card ul{list-style:none;margin:0;padding:0}
+.card ul li{padding:4px 0 4px 18px;position:relative;font-size:14.5px;color:var(--ink-2)}
+.card ul li::before{content:"—";position:absolute;left:0;color:var(--cobalt)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-family:var(--mono);font-size:11.5px;border:1px solid var(--line);background:var(--paper);padding:4px 9px;color:var(--ink-2)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.flow .node{font-family:var(--mono);font-size:11.5px;border:1px solid var(--line);background:var(--paper);padding:5px 8px}
+.flow .arr{color:var(--cobalt);font-family:var(--mono);font-size:12px}
+.bp-id{font-family:var(--mono);font-size:11px;color:var(--cobalt);background:var(--cobalt-tint);padding:3px 8px;display:inline-block;margin-bottom:10px}
+.fig{background:var(--card);border:1px solid var(--line);padding:16px;margin:24px 0 0}
+.fig img{width:100%;height:auto;display:block}
+.fig figcaption{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin-top:10px}
+.tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);padding:18px 22px;margin-top:20px}
+table.spec-tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:600px}
+table.spec-tbl th,table.spec-tbl td{text-align:left;padding:12px 14px;border-top:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+table.spec-tbl thead th{border-top:none;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+table.spec-tbl tbody th{color:var(--ink);font-weight:700}
+table.spec-tbl th.hi,table.spec-tbl td.hi{background:var(--cobalt-tint);color:var(--ink)}
+table.spec-tbl thead th.hi{color:var(--cobalt)}
+.prose{max-width:74ch}
+.prose p{color:var(--ink-2);margin:0 0 16px;font-size:16px}
+.prose h2{margin-top:34px}
+.prose h3{margin-top:24px}
+.prose ul,.prose ol{color:var(--ink-2);padding-left:20px;margin:0 0 18px}
+.prose li{margin:6px 0}
+pre.codebox{background:#141413;color:#EDEAE2;padding:18px 20px;overflow:auto;font-family:var(--mono);font-size:12.8px;line-height:1.55;margin:16px 0 22px}
+.calc-box{background:var(--card);border:1px solid var(--line);padding:24px;margin-top:22px}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+@media(max-width:640px){.calc-grid{grid-template-columns:1fr}}
+.calc-box label{display:block;font-weight:700;font-size:13.5px;margin-bottom:6px}
+.calc-box input,.calc-box select{width:100%;border:1px solid var(--line);background:var(--paper);padding:10px 12px;font-family:var(--mono);font-size:14px}
+.calc-out{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:700px){.calc-out{grid-template-columns:1fr}}
+.calc-stat{background:var(--paper);border:1px solid var(--line);padding:14px}
+.calc-stat.best{background:var(--cobalt-tint);border-color:var(--cobalt)}
+.calc-stat span.k{display:block;font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--ink-3)}
+.calc-stat strong{display:block;font-family:var(--mono);font-size:22px;margin-top:4px;color:var(--ink)}
+.calc-stat small{display:block;font-size:12.5px;color:var(--ink-2);margin-top:4px}
+details.faq{background:var(--card);border:1px solid var(--line);margin-bottom:10px}
+details.faq summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:700;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq[open] summary .lucide{transform:rotate(45deg)}
+details.faq .faq-body{padding:0 18px 18px;font-size:14.5px;color:var(--ink-2)}
+details.faq .faq-body p{margin:0}
+.rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.rel-grid{grid-template-columns:1fr}}
+.rel{background:var(--card);border:1px solid var(--line);padding:18px;text-decoration:none;color:var(--ink);display:block}
+.rel:hover{border-color:var(--cobalt)}
+.rel strong{display:block;font-family:var(--serif);font-size:18px;margin-bottom:4px;color:var(--cobalt)}
+.rel span{font-size:13.5px;color:var(--ink-2)}
+footer{border-top:1px solid var(--line);padding:32px 0 40px}
+.foot-in{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
+footer p{margin:0;font-size:13.5px;color:var(--ink-3);max-width:52ch}
+footer .f-links{display:flex;gap:16px;flex-wrap:wrap}
+footer .f-links a{color:var(--ink-2);text-decoration:none;font-size:13.5px;font-weight:600}
+footer .f-links a:hover{color:var(--cobalt)}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="AUTOMIQ home">
+      <span class="brand-mark">A/</span>
+      <span><span class="brand-name">AUTOMIQ</span><span class="brand-sub">Engineering &amp; Automation Studio</span></span>
+    </a>
+    <nav class="links" aria-label="Primary"><a href="/n8n-automation/">n8n</a><a href="/desktop-apps/">Desktop</a><a href="/mobile-apps/">Mobile</a><a href="/web-development/">Web</a><a href="/guides/" aria-current="page">Guides</a><a href="/about/">About</a></nav>
+    <a class="btn" href="/#intake-n8n">Start a project <i data-lucide="arrow-right"></i></a>
+  </div>
+</header>
+<main>
+
+  <div class="hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>n8n vs Zapier vs Make</span></nav>
+      <p class="hero-tag">Platform Cost &amp; Architecture Comparison</p>
+      <h1>n8n vs Zapier vs Make: <em>where per-task pricing breaks.</em></h1>
+      <p class="lede">Most teams choose an automation platform when they run 500 leads a month. Six months later, multi-step workflows, CRM enrichment, and loops push recurring SaaS bills dramatically higher than the cost of owning self-hosted workflows.</p>
+      <p class="meta-byline"><span>By <a href="/about/">Shreyash, AUTOMIQ</a></span><span>Pricing models verified Dec 2026</span></p>
+
+      <div class="answer-box">
+        <span class="k">Direct comparison summary</span>
+        <p>Zapier bills <strong>per successful action step (Task)</strong>, Make bills <strong>per module operation inside loops (Credit)</strong>, and n8n bills <strong>per entire workflow run (Execution)</strong> — or <strong>$0 software license</strong> when self-hosted on Docker. At 10,000 runs of a 5-step workflow per month (~50,000 actions), cloud per-task tiers typically climb to hundreds of dollars monthly while a self-hosted n8n VPS stays flat around $10–$30/mo.</p>
+      </div>
+
+      <figure class="fig">
+        <img src="/assets/n8n-vs-zapier-cost-chart.png" width="960" height="440" fetchpriority="high" alt="Line chart comparing estimated monthly scaling cost of Zapier per-task, Make per-credit, and self-hosted n8n flat VPS hosting from 1,000 to 50,000 monthly runs of a 5-step workflow." />
+        <figcaption>Illustrative comparison as of December 2026 assuming 1 trigger + 5 billable action steps per workflow run. Self-hosted n8n pays only flat infrastructure costs.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Interactive Workflow Volume &amp; Cost Estimator</h2>
+      <p class="lede" style="font-size:15.5px;margin-bottom:10px">Enter your approximate monthly workflow triggers and action steps per run to see how task/credit multipliers compare against flat self-hosted execution.</p>
+      <div class="calc-box">
+        <div class="calc-grid">
+          <div>
+            <label for="calcRuns">Monthly workflow runs (triggers)</label>
+            <input type="number" id="calcRuns" min="100" max="500000" step="500" value="10000" />
+          </div>
+          <div>
+            <label for="calcSteps">Average action steps per run</label>
+            <input type="number" id="calcSteps" min="1" max="50" step="1" value="5" />
+          </div>
+        </div>
+        <div class="calc-out">
+          <div class="calc-stat">
+            <span class="k">Zapier (Per-Task Model)</span>
+            <strong id="outZapier">50,000 tasks/mo</strong>
+            <small id="outZapierNote">High volume triggers higher Team/Enterprise tiers</small>
+          </div>
+          <div class="calc-stat">
+            <span class="k">Make (Per-Credit Model)</span>
+            <strong id="outMake">50,000 credits/mo</strong>
+            <small id="outMakeNote">Scales linearly with every loop module run</small>
+          </div>
+          <div class="calc-stat best">
+            <span class="k">Self-Hosted n8n (Docker)</span>
+            <strong id="outN8n">10,000 executions · $0 license</strong>
+            <small id="outN8nNote">Est. VPS infrastructure ~$15–$25/mo flat</small>
+          </div>
+        </div>
+      </div>
+
+      <h2 style="margin-top:44px">Head-to-Head Feature &amp; Commercial Matrix</h2>
+      <div class="tbl-wrap">
+        <table class="spec-tbl">
+          <thead>
+            <tr>
+              <th scope="col">Dimension</th>
+              <th scope="col" class="hi">n8n (Self-Hosted)</th>
+              <th scope="col">n8n Cloud</th>
+              <th scope="col">Make</th>
+              <th scope="col">Zapier</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Billing Unit</th><td class="hi">Flat server cost ($0 license fee)</td><td>Per full workflow execution</td><td>Per module credit / operation</td><td>Per executed action task</td></tr>
+            <tr><th scope="row">Loop / Array Handling</th><td class="hi">Unlimited items inside 1 execution</td><td>1 execution covers whole loop</td><td>Each looped item multiplies credits</td><td>Looping multiplier burns tasks fast</td></tr>
+            <tr><th scope="row">Data Sovereignty</th><td class="hi">100% logs &amp; PII inside your VPC/VPS</td><td>Managed EU/US n8n cloud</td><td>Vendor SaaS cloud</td><td>Vendor SaaS cloud</td></tr>
+            <tr><th scope="row">Custom Code Nodes</th><td class="hi">Full JavaScript, Python &amp; npm/Docker libs</td><td>JavaScript / Python nodes</td><td>Limited custom JS/apps</td><td>Short sandboxed Python/JS snippets</td></tr>
+            <tr><th scope="row">Source Portability</th><td class="hi">Git-versioned workflow JSON files</td><td>Portable JSON exports</td><td>Blueprint JSON (vendor locked)</td><td>Cannot export runnable self-hosted config</td></tr>
+            <tr><th scope="row">Setup Maintenance</th><td class="hi">Requires initial Docker + backup hardening</td><td>Fully managed updates</td><td>Zero infrastructure management</td><td>Zero infrastructure management</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="prose">
+        <h2>Honest Verdict: When Should You Switch?</h2>
+        <h3>Stay on Zapier or Make if:</h3>
+        <ul>
+          <li>You run low-volume workflows (&lt;1,500 tasks/month) connecting mainstream SaaS apps and want zero server upkeep.</li>
+          <li>Non-technical staff frequently adjust simple Zaps directly in a visual browser UI and monthly software fees remain under ~$30.</li>
+        </ul>
+        <h3>Migrate to Self-Hosted n8n if:</h3>
+        <ul>
+          <li>Lead routing, WhatsApp templates, or invoice syncs loop through dozens of records daily, pushing Zapier/Make over $80–$300+/month.</li>
+          <li>Customer phone numbers, invoices, or medical/financial records should remain inside your private VPS rather than multi-tenant cloud logs.</li>
+          <li>You need version-controlled workflows in Git, deterministic dead-letter queues, or AI / LLM agent chains with full error retries.</li>
+        </ul>
+        <h2>4-Step Zero-Downtime Migration Blueprint</h2>
+        <ol>
+          <li><strong>Audit active Zaps/Scenarios:</strong> Export triggers, webhook URLs, field mappings, and monthly task burn to prioritize top cost drivers first.</li>
+          <li><strong>Deploy hardened n8n stack:</strong> Provision Docker Compose with PostgreSQL persistence, Redis queue workers, TLS termination, and encrypted DB backups.</li>
+          <li><strong>Mirror &amp; shadow-test in staging:</strong> Replay production webhook fixtures against the new n8n flow, verifying deduplication and WhatsApp/CRM field parity.</li>
+          <li><strong>Cut over webhooks + enable DLQ alerts:</strong> Point source forms/ads to n8n endpoints while keeping old Zap logs read-only for 14 days as fallback.</li>
+        </ol>
+        <h2>Hidden Scaling Traps: Polling Intervals, Loops &amp; Data Residency</h2>
+        <p>Teams frequently underestimate task inflation when moving from initial proof-of-concept Zaps to live revenue workflows. In per-action SaaS billing models, a single morning invoice batch looping over 200 overdue records triggers hundreds or thousands of metered operations before breakfast. Because self-hosted n8n charges zero per-execution license fees, batch reconciliation pipelines cost the exact same predictable monthly VPS hosting bill regardless of item count.</p>
+        <p>Compliance and data residency add another decisive factor. Under standard Zapier or Make plans, customer phone numbers, invoice totals, and support tickets traverse shared multi-tenant vendor clouds. Self-hosting n8n in your own Docker stack keeps raw execution logs, SQLite/PostgreSQL credentials, and customer PII strictly inside your private VPC or selected geographic region.</p>
+        <h2>Security, Credential Isolation &amp; Error Handling Tradeoffs</h2>
+        <p>SaaS platforms simplify credential rotation out of the box, whereas self-hosted Docker deployments demand disciplined operational hygiene. A clean migration sets explicit <code>N8N_ENCRYPTION_KEY</code> secrets, reverse-proxy TLS termination (Caddy, Nginx, or Cloudflare Tunnel), automated Postgres database snapshots, and an Error Workflow channel sending failing execution IDs to Slack or WhatsApp within seconds.</p>
+        <div class="ctas" style="margin-top:26px">
+          <a class="btn cobalt" href="/#intake-n8n">Commission an n8n sprint ($1,800) <i data-lucide="arrow-right"></i></a>
+          <a class="btn ghost" href="/guides/whatsapp-speed-to-lead-n8n/">Read WhatsApp Speed-to-Lead Guide</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block recess">
+    <div class="wrap">
+      <h2>Comparison FAQ</h2>
+      <div style="margin-top:18px"><details class="faq"><summary>How is n8n billing different from Zapier and Make? <i data-lucide="plus"></i></summary><div class="faq-body"><p>Zapier charges per action task and Make charges per module operation inside loops. n8n counts one full workflow execution regardless of how many steps or loop iterations occur inside that run, and self-hosted n8n Community Edition carries zero per-execution fees.</p></div></details><details class="faq"><summary>When should a business keep Zapier or Make instead of switching to n8n? <i data-lucide="plus"></i></summary><div class="faq-body"><p>If your team runs under 1,000 tasks per month on non-sensitive data, needs niche SaaS apps with zero API docs, and has nobody available to maintain a VPS, managed cloud tools like Zapier or Make remain faster to set up.</p></div></details><details class="faq"><summary>What does self-hosted n8n cost per month at 10,000+ workflow runs? <i data-lucide="plus"></i></summary><div class="faq-body"><p>The n8n Community Edition software license is free. Typical production hosting on a VPS with Docker Compose, PostgreSQL, and Redis runs roughly $10 to $40 per month for tens of thousands of monthly executions.</p></div></details><details class="faq"><summary>Can existing Zapier Zaps or Make scenarios be migrated safely without downtime? <i data-lucide="plus"></i></summary><div class="faq-body"><p>Yes. We mirror new webhooks in parallel on staging n8n workflows, verify CRM and WhatsApp payloads against live inputs, and only flip webhooks over once parity passes.</p></div></details></div>
+    </div>
+  </section>
+
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <div>
+      <p><strong style="color:var(--ink)">AUTOMIQ</strong> — independent engineering &amp; automation studio. n8n systems, desktop, mobile, and web builds with 100% source ownership.</p>
+      <p class="mono" style="margin-top:10px;font-size:12px">Contact: <a href="mailto:automiqaiageny@gmail.com">automiqaiageny@gmail.com</a></p>
+    </div>
+    <div class="f-links">
+      <a href="/">Studio Home</a>
+      <a href="/n8n-automation/">n8n Automation</a>
+      <a href="/desktop-apps/">Desktop Apps</a>
+      <a href="/mobile-apps/">Mobile Apps</a>
+      <a href="/web-development/">Web &amp; Portals</a>
+      <a href="/n8n-vs-zapier-make/">n8n vs Zapier vs Make</a>
+      <a href="/guides/">Engineering Guides</a>
+      <a href="/about/">About</a>
+      <a href="/privacy/">Privacy &amp; Terms</a>
+      <a href="/llms.txt">llms.txt</a>
+    </div>
+  </div>
+</footer>
+<script>
+window.addEventListener("DOMContentLoaded", function(){ if (window.lucide) lucide.createIcons(); });
+
+(function(){
+  const runsEl = document.getElementById("calcRuns");
+  const stepsEl = document.getElementById("calcSteps");
+  if (!runsEl || !stepsEl) return;
+  function upd(){
+    const runs = Math.max(0, Number(runsEl.value || 0));
+    const steps = Math.max(1, Number(stepsEl.value || 1));
+    const actions = runs * steps;
+    document.getElementById("outZapier").textContent = actions.toLocaleString("en-US") + " tasks/mo";
+    document.getElementById("outMake").textContent = actions.toLocaleString("en-US") + " credits/mo";
+    document.getElementById("outN8n").textContent = runs.toLocaleString("en-US") + " runs · $0 license";
+    const vps = runs > 40000 ? "$25–$40/mo" : runs > 10000 ? "$15–$25/mo" : "$6–$15/mo";
+    document.getElementById("outN8nNote").textContent = "Est. flat VPS infrastructure " + vps + " regardless of steps";
+  }
+  runsEl.addEventListener("input", upd);
+  stepsEl.addEventListener("input", upd);
+  upd();
+})();
+
+</script>
+</body>
+</html>
